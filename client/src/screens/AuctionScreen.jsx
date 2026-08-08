@@ -139,6 +139,24 @@ const AuctionScreen = ({ auctionData }) => {
             />
             <motion.button whileTap={{ scale: 0.95 }} onClick={placeCustomBid} className="flex-1 bg-amber-500 text-slate-900 font-black tracking-wider uppercase py-3.5 px-4 rounded-xl hover:bg-amber-400 transition shadow-[0_0_15px_rgba(245,158,11,0.3)]">BID</motion.button>
           </div>
+
+          {/* V2 Tactical Actions */}
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/60">
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => socket.emit('screw_player', { targetPlayerId: highestBidder })}
+              className="bg-red-500/20 border border-red-500/40 text-red-400 py-2.5 rounded-xl font-bold hover:bg-red-500/30 transition text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <span>⚡</span> Screw Rival
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => socket.emit('take_bank_loan')}
+              className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 py-2.5 rounded-xl font-bold hover:bg-emerald-500/30 transition text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <span>🏦</span> $2.5k Loan
+            </motion.button>
+          </div>
         </div>
 
       </div>

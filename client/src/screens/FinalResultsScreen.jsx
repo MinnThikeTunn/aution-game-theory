@@ -56,12 +56,16 @@ const FinalResultsScreen = ({ scores }) => {
               
               <div className="flex-1 text-left relative z-10">
                 <p className={`font-bold text-xl tracking-wide ${index === 0 ? 'text-white' : 'text-slate-200'}`}>{player.name}</p>
-                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">{player.artworksWon} Artworks Won</p>
+                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">
+                  {player.artworksWon} Artworks • ${player.commissions || 0} Royalties
+                  {player.debtPenalty > 0 && <span className="text-red-400 ml-1.5">(-${player.debtPenalty} Debt)</span>}
+                </p>
               </div>
               
               <div className="text-right relative z-10">
-                <p className={`font-bold text-3xl font-accent ${index === 0 ? 'text-amber-400 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]' : 'text-white'}`}>
-                  ${player.cash}
+                <p className="text-[10px] uppercase tracking-widest text-amber-400 font-bold mb-0.5">Net Worth</p>
+                <p className={`font-bold text-2xl font-accent ${index === 0 ? 'text-amber-400 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]' : 'text-white'}`}>
+                  ${player.netWorth !== undefined ? player.netWorth : player.cash}
                 </p>
               </div>
             </motion.div>

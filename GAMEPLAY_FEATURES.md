@@ -38,12 +38,12 @@ In classic auctions, all players see the same artwork. What makes **Bidiots** ad
 To keep auctions tense and give losing players a comeback mechanism, two dynamic tactical tools are available:
 
 ### ⚡ Screw Attack ("SCREW YOUR RIVAL")
-- **Quantity**: Each player receives **1 Screw Token** per game.
+- **Quantity**: Each player receives **1 Screw Token per auction round**.
 - **Mechanic**: Tap `⚡ SCREW [PLAYER NAME]` on your mobile screen during an active auction.
 - **Effect**:
   - Automatically forces the targeted opponent to place an immediate forced bid (+$200 over current price).
-  - Triggers a loud siren sound on all devices and displays a giant Host screen popup: **"⚡ PLAYER A SCREWED PLAYER B! FORCED BID $1,800!"**
-  - If no one outbids the target, they are stuck buying the lot!
+  - **Low Balance Rule**: If the target player's cash balance is lower than `Current Bid + $200`, the forced bid is capped at their remaining cash balance without forcing an automatic loan.
+  - Displays Host screen attack notification: **"⚡ PLAYER A SCREWED PLAYER B! FORCED BID $1,800!"**
 
 ### 🏦 Emergency Bank Loans ($2,500 Cash / $3,500 Debt)
 - **Mechanic**: Tap `🏦 TAKE $2,500 BANK LOAN` on your phone controller when cash is low.
@@ -64,7 +64,7 @@ To keep auctions tense and give losing players a comeback mechanism, two dynamic
 ## 🔊 5. Web Audio SFX & Live Audience Reaction Emoji Cannon
 
 ### Synthesized Web Audio Sound Engine (`soundEngine.js`)
-Zero external assets required. Pure synthesized Web Audio API for zero latency and offline support:
+Zero external assets required. Pure synthesized Web Audio API for zero latency running on **both Host display and Mobile Controllers**:
 - **🔨 Wooden Gavel Bang**: Triggers on bids and lot sales (`playGavel()`).
 - **⏱️ Urgent Countdown Tick**: Ticks every second when timer $\le 5\text{s}$ (`playTick()`).
 - **🪙 Cash Cha-Ching**: Multi-tone chime on winning auctions and receiving loans (`playCash()`).
@@ -77,12 +77,12 @@ Zero external assets required. Pure synthesized Web Audio API for zero latency a
 
 ---
 
-## 🎨 6. Design System & Perplexity Aesthetic Guidelines
+## 🎨 6. Design System & High-Contrast Fine Art Palette
 
-Following strict UI/UX guidelines:
-- **Color Palette**: Deep Obsidian (`#090D16`), Dark Slate (`#111827`), Warm Gold (`#F59E0B`), Indigo Glow (`#6366F1`).
-- **Typography**: Ultra-bold `font-black` headings with clean `Inter` body text.
-- **Containers**: Rounded 32px borders (`rounded-[32px]`) with glassmorphism blur filters.
+Following high-contrast, high-readability design guidelines:
+- **Color Palette**: Classic Auction Ivory (`#FDFBF7`), Charcoal Slate (`#1E293B` / `#0F172A`), Fine Art Gold (`#D4AF37`).
+- **Typography**: Heavy `font-black` headings and numbers for maximum long-distance visibility on Host screens.
+- **Containers**: Solid white card containers (`#FFFFFF`) with gold accent borders (`border-2 border-amber-600`) and subtle shadows.
 - **Animations**: Framer Motion micro-animations for price jumps, countdown urgency, and card entries.
 
 ---

@@ -174,11 +174,12 @@ io.on('connection', (socket) => {
   });
 
   // Player joins a room
-  socket.on('join_room', ({ roomCode, name }) => {
-    roomCode = roomCode.toUpperCase().trim();
+  socket.on('join_room', ({ roomCode, name, playerName }) => {
+    roomCode = roomCode ? roomCode.toUpperCase().trim() : '';
+    const rawName = name || playerName;
 
     // Sanitize and limit name
-    name = name ? name.toString().trim().substring(0, 15) : 'Anonymous';
+    name = rawName ? rawName.toString().trim().substring(0, 15) : 'Anonymous';
 
     if (!rooms[roomCode]) {
       socket.emit('error', { message: 'Room not found' });
@@ -790,7 +791,17 @@ function endAuction(roomCode) {
   });
 }
 
-// Start server
+// Start server with EADDRINUSE handler
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} is currently in use by another process.`);
+    console.error(`👉 Run 'npx kill-port ${PORT}' or terminate the process using port ${PORT} and try again.`);
+    process.exit(1);
+  } else {
+    console.error('Server error:', e);
+  }
+});
+
 server.listen(PORT, () => {
   console.log(`Nash Auction server running on port ${PORT}`);
   console.log(`Visit http://localhost:${PORT}/host.html to host a game`);

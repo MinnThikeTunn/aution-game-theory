@@ -13,5 +13,20 @@
         ]
       }
     ]
+  },
+  "subagent-orchestrator-judge": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:\\Users\\USER\\.gemini\\config\\plugins\\subagent-orchestrator\\scripts\\global_hook_judge.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }

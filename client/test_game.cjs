@@ -82,12 +82,20 @@ async function runTest() {
   p1.on('start_auction_round', (data) => {
     console.log(`[P1] Auction round ${data.roundNumber} started. Artwork is yours? ${data.artwork.isYourArt}`);
     if (!data.artwork.isYourArt) {
-      // Bid on it
       setTimeout(() => {
-        console.log('[P1] Placing bid of $500');
-        p1.emit('place_bid', { amount: 500 });
-      }, 1000);
+        console.log('[P1] Testing Screw Attack on opponent');
+        p1.emit('screw_player', { targetPlayerId: p2.id });
+        p1.emit('take_bank_loan');
+      }, 800);
     }
+  });
+
+  p2.on('screw_activated', (data) => {
+    console.log(`[P2] Screw Attack Verified! Attacker: ${data.attackerName}, New Bid: $${data.newBid}`);
+  });
+
+  p1.on('loan_taken_success', (data) => {
+    console.log(`[P1] Bank Loan Verified! Cash: $${data.cash}, Loans: ${data.loansTaken}`);
   });
 
   p2.on('start_auction_round', (data) => {
@@ -102,10 +110,6 @@ async function runTest() {
 
   host.on('round_result', (data) => {
     console.log(`[Host] Round result! Sold to ${data.soldTo} for $${data.soldPrice}`);
-    setTimeout(() => {
-      console.log('[Host] Starting next round...');
-      host.emit('host_action', { action: 'next_round' });
-    }, 1000);
   });
 
   host.on('game_over', (data) => {

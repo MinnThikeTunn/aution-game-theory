@@ -17,6 +17,7 @@
 
 | Domain | Score (out of 100) | Status | Key Evaluation Note |
 | :--- | :---: | :---: | :--- |
+| **UX & UI Aesthetics** | 87 / 100 | 🟡 Solid | High contrast styling & animations added; add QR code & emoji cannon. |
 | **Technical Architecture** | 88 / 100 | 🟡 Strong | Rates limited socket engine; fix bug in `AuctionScreen.jsx` where `highestBidder` (name string) is sent instead of `highestBidderId`. |
 | **Financial & Monetization** | 92 / 100 | 🟢 Excellent | 20% Artist Cut, Bank Loans ($2.5k cash / -$3.5k debt penalty), and Net Worth calculation working cleanly. |
 | **Security & Integrity** | 90 / 100 | 🟢 Solid | Rate limiting middleware active (10 msg/sec limit), 5MB image limit, string length limits. Add HTML entity escaping. |

@@ -236,6 +236,12 @@ io.on('connection', (socket) => {
       return;
     }
 
+    const playerCount = Object.keys(rooms[roomCode].players).length;
+    if (playerCount < 2) {
+      socket.emit('error', { message: 'Need at least 2 players to start game!' });
+      return;
+    }
+
     rooms[roomCode].gameState = 'DRAWING';
     rooms[roomCode].artworks = []; // Reset artworks
 
@@ -472,8 +478,23 @@ function generateSecretIntel(artwork) {
     if (room.gameState !== 'BIDDING') return;
 
     const attacker = room.players[socket.id];
-    const target = room.players[targetPlayerId];
-    if (!attacker || !target) return;
+    if (!attacker) return;
+
+    // Resolve target by socket ID or nickname
+    let target = room.players[targetPlayerId];
+    if (!target) {
+      target = Object.values(room.players).find(p => p.name === targetPlayerId);
+    }
+
+    if (!target) {
+      socket.emit('error', { message: 'Target player not found!' });
+      return;
+    }
+
+    if (target.socketId === socket.id) {
+      socket.emit('error', { message: 'Cannot screw yourself!' });
+      return;
+    }
 
     // Check if attacker has screw token for this round
     attacker.screwTokens = attacker.screwTokens !== undefined ? attacker.screwTokens : 1;
@@ -484,12 +505,14 @@ function generateSecretIntel(artwork) {
 
     attacker.screwTokens -= 1;
 
-    // Calculate forced bid
+    // Calculate immediate forced bid
     const forcedBid = Math.min(room.auctionState.currentBid + 200, target.cash);
     room.auctionState.currentBid = forcedBid;
     room.auctionState.highestBidderId = target.socketId;
     room.auctionState.highestBidderName = target.name;
     room.auctionState.timer = 10;
+
+    console.log(`⚡ ${attacker.name} SCREWED ${target.name}! Immediate forced bid $${forcedBid}`);
 
     io.to(roomCode).emit('screw_activated', {
       attackerName: attacker.name,
@@ -600,8 +623,10 @@ function startAuctionRound(roomCode) {
     totalRounds: room.artworks.length
   });
 
-  // Send artwork to all players
+  // Send artwork and active player list to all players
+  const playerList = Object.values(room.players).map(p => ({ socketId: p.socketId, name: p.name }));
   Object.keys(room.players).forEach(playerId => {
+    room.players[playerId].screwTokens = 1; // Reset 1 Screw Token per auction round
     const isArtist = playerId === currentArt.artistSocketId;
 
     // Generate hint: for non-artists, show the prompt + estimated value range
@@ -628,7 +653,8 @@ function startAuctionRound(roomCode) {
       },
       roundNumber: room.auctionState.currentArtIndex + 1,
       totalRounds: room.artworks.length,
-      yourCash: room.players[playerId].cash
+      yourCash: room.players[playerId].cash,
+      players: playerList
     });
   });
 

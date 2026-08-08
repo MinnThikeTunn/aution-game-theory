@@ -8,6 +8,7 @@ const AuctionScreen = ({ auctionData }) => {
   const [highestBidder, setHighestBidder] = useState('None');
   const [timeLeft, setTimeLeft] = useState(15);
   const [customBid, setCustomBid] = useState('');
+  const [selectedTarget, setSelectedTarget] = useState('');
 
   useEffect(() => {
     socket.on('auction_update', (data) => {
@@ -134,21 +135,41 @@ const AuctionScreen = ({ auctionData }) => {
             <motion.button whileTap={{ scale: 0.95 }} onClick={placeCustomBid} className="flex-1 bg-amber-500 text-slate-900 font-black tracking-wider uppercase py-3.5 px-4 rounded-xl hover:bg-amber-400 transition shadow-[0_0_15px_rgba(245,158,11,0.3)]">BID</motion.button>
           </div>
 
-          {/* V2 Tactical Actions */}
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/60">
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => socket.emit('screw_player', { targetPlayerId: highestBidder })}
-              className="bg-red-500/20 border border-red-500/40 text-red-400 py-2.5 rounded-xl font-bold hover:bg-red-500/30 transition text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
-            >
-              <span>⚡</span> Screw Rival
-            </motion.button>
+          {/* V3 Interactive Screw Attack & Bank Loan Actions */}
+          <div className="space-y-2 pt-2 border-t border-amber-500/40">
+            <div className="flex gap-2">
+              <select
+                value={selectedTarget}
+                onChange={(e) => setSelectedTarget(e.target.value)}
+                className="flex-1 p-2.5 rounded-xl border-2 border-red-500/40 bg-white text-slate-900 font-bold text-xs focus:outline-none focus:ring-2 focus:ring-red-500"
+              >
+                <option value="">-- Pick Target to Screw --</option>
+                {(auctionData.players || []).map(p => (
+                  <option key={p.socketId} value={p.socketId}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  if (selectedTarget) {
+                    socket.emit('screw_player', { targetPlayerId: selectedTarget });
+                  } else {
+                    alert("Please select a rival player from the dropdown first!");
+                  }
+                }}
+                className="bg-red-600 text-white font-black py-2.5 px-4 rounded-xl hover:bg-red-500 transition text-xs uppercase tracking-wider shadow-sm flex items-center gap-1"
+              >
+                <span>⚡</span> SCREW!
+              </motion.button>
+            </div>
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => socket.emit('take_bank_loan')}
-              className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 py-2.5 rounded-xl font-bold hover:bg-emerald-500/30 transition text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+              className="w-full bg-emerald-100 border-2 border-emerald-600 text-emerald-900 py-2.5 rounded-xl font-black hover:bg-emerald-200 transition text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm"
             >
-              <span>🏦</span> $2.5k Loan
+              <span>🏦</span> Take $2,500 Bank Loan (-$3,500 Debt)
             </motion.button>
           </div>
         </div>

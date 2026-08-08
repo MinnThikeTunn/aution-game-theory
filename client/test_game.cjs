@@ -80,18 +80,18 @@ async function runTest() {
   }
 
   p1.on('start_auction_round', (data) => {
-    console.log(`[P1] Auction round ${data.roundNumber} started. Artwork is yours? ${data.artwork.isYourArt}`);
+    console.log(`[P1] Auction round ${data.roundNumber} started. Active players in dropdown: ${data.players.length}`);
     if (!data.artwork.isYourArt) {
       setTimeout(() => {
-        console.log('[P1] Testing Screw Attack on opponent');
-        p1.emit('screw_player', { targetPlayerId: p2.id });
+        console.log('[P1] Testing Interactive Dropdown Screw Attack on "Bob"');
+        p1.emit('screw_player', { targetPlayerId: 'Bob' });
         p1.emit('take_bank_loan');
       }, 800);
     }
   });
 
   p2.on('screw_activated', (data) => {
-    console.log(`[P2] Screw Attack Verified! Attacker: ${data.attackerName}, New Bid: $${data.newBid}`);
+    console.log(`[P2] Instant Interactive Screw Attack Verified! Attacker: ${data.attackerName}, Forced Target: ${data.targetName}, Forced Bid: $${data.newBid}`);
   });
 
   p1.on('loan_taken_success', (data) => {

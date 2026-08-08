@@ -116,9 +116,13 @@ const HostScreen = () => {
             
             {gameState === 'LOBBY' && (
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-8 flex flex-col items-center z-10">
-                <div className="relative">
-                  <div className="absolute inset-0 border-4 border-amber-500/30 rounded-full animate-ping"></div>
-                  <div className="w-32 h-32 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+                <div className="bg-white p-3 rounded-2xl border-4 border-amber-600 shadow-md flex flex-col items-center">
+                  <img 
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin)}`} 
+                    alt="Join QR Code" 
+                    className="w-36 h-36 rounded-lg"
+                  />
+                  <p className="text-[10px] font-black uppercase text-slate-700 tracking-wider mt-2">Scan to Join Room</p>
                 </div>
                 <h2 className="text-4xl font-accent font-black text-slate-900">The lobby is open...</h2>
                 <motion.button 

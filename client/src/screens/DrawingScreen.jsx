@@ -128,8 +128,6 @@ const DrawingScreen = ({ prompts, setGameState }) => {
       transition={{ type: 'spring', stiffness: 200, damping: 20 }}
       className="w-full max-w-lg mt-4 flex flex-col h-[85vh] relative"
     >
-      <div className="absolute -inset-2 bg-gradient-to-r from-amber-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-50 pointer-events-none"></div>
-      
       <div className="glass-card p-5 rounded-t-3xl text-center border-b-0 relative z-10">
         <div className="inline-block bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full mb-2">
           <p className="text-xs font-bold text-amber-400 uppercase tracking-[0.2em]">Commission {currentPromptIndex + 1}/2</p>

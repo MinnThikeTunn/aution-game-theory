@@ -27,8 +27,6 @@ const JoinScreen = () => {
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className="w-full max-w-md mt-10 relative"
     >
-      <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-indigo-500 rounded-2xl blur opacity-30 animate-pulse"></div>
-      
       <div className="glass-card p-10 rounded-2xl text-center relative z-10">
         <motion.div 
           initial={{ y: -20, opacity: 0 }}

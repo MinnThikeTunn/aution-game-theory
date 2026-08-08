@@ -86,7 +86,7 @@ async function runTest() {
         console.log('[P1] Testing Interactive Dropdown Screw Attack on "Bob"');
         p1.emit('screw_player', { targetPlayerId: 'Bob' });
         p1.emit('take_bank_loan');
-      }, 800);
+      }, 300);
     }
   });
 

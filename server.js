@@ -389,6 +389,22 @@ function generateSecretIntel(artwork) {
     });
   });
 
+  // Host actions
+  socket.on('host_action', ({ action }) => {
+    const roomCode = socket.roomCode;
+    if (!roomCode || !rooms[roomCode] || rooms[roomCode].hostSocketId !== socket.id) return;
+
+    if (action === 'next_round') {
+      const room = rooms[roomCode];
+      room.auctionState.currentArtIndex++;
+      if (room.auctionState.currentArtIndex < room.artworks.length) {
+        startAuctionRound(roomCode);
+      } else {
+        endGame(roomCode);
+      }
+    }
+  });
+
   // Host starts the auction phase
   socket.on('start_auction', () => {
     const roomCode = socket.roomCode;

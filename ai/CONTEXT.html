@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTEXT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">📜 Nash Auction (v2 - Bidiots Party Edition) - CONTEXT.md</h1>
+    <h2 class="heading-h2">🎯 1. Project Overview &amp; Objective</h2>
+    <p class="paragraph"><strong>Nash Auction</strong> is a multi-device, real-time party auction game inspired by Jackbox Party Pack 2: <em>Bidiots</em>.</p>
+    <p class="paragraph">Players draw custom artwork on their mobile phone controllers, receive asymmetric secret market intel, and participate in fast-paced real-time auctions on the main Host screen. The goal is to maximize final net worth through strategic bidding, bluffing, screw attacks, and artist royalty harvesting.</p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">📖 2. Key Domain Terminology &amp; Glossary</h2>
+    <ul class="list">
+    <li><strong>Host Screen</strong>: The main shared display (e.g. TV / Projector / Desktop stream) running the auction room, live timer, leaderboard, sound effects, and emoji cannon visuals.</li>
+    <li><strong>Controller Screen</strong>: The responsive mobile interface where players join, draw prompt artworks, inspect private secret tips, tap bids, trigger screw attacks, take bank loans, and send live reaction emojis.</li>
+    <li><strong>Asymmetric Secret Intel</strong>: Private appraisal reports sent exclusively to individual phone screens (e.g. market valuation ranges, counterfeit warnings, artist identity, masterpiece alerts).</li>
+    <li><strong>Screw Attack (<code class="inline-code">⚡ SCREW</code>)</strong>: Tactical attack token (1 per auction round per player). Forcing a target opponent to place an immediate forced bid (+ $200 over current lot price).</li>
+    <li><strong>Emergency Bank Loan (<code class="inline-code">🏦 BANK LOAN</code>)</strong>: Cash liquidity mechanism giving +$2,500 instant wallet cash with a -$3,500 debt penalty assessed at final net worth scoring. Maximum 2 loans per player.</li>
+    <li><strong>Artist Royalty Commission</strong>: A 20% instant cash payout credited directly to the drawing&#039;s creator whenever their artwork is successfully sold at auction.</li>
+    <li><strong>Counterfeit Artwork</strong>: A low-value piece whose secret underlying value is &lt; $300, designed for bluffing bidding wars.</li>
+    <li><strong>Masterpiece Artwork</strong>: A high-value piece whose secret underlying value exceeds $8,500.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🎮 3. Game Loop &amp; Phase Architecture</h2>
+    <pre><code class="language-text">┌──────────┐     ┌─────────────┐     ┌────────────────┐     ┌──────────────┐     ┌──────────────┐
+│  LOBBY   │ ──&gt; │   DRAWING   │ ──&gt; │  SECRET INTEL  │ ──&gt; │   BIDDING    │ ──&gt; │ FINAL REVEAL │
+│(Join/QR) │     │ (2 Prompts) │     │ (1 Tip / Player│     │ (Max 8 Lots) │     │ &amp; DEBT REPAY │
+└──────────┘     └─────────────┘     └────────────────┘     └──────────────┘     └──────────────┘</code></pre>
+    <ol class="list">
+    <li><strong>Lobby Phase</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Host displays 4-letter Room Code + dynamic QR Code targeting the active domain / ngrok public URL.</li>
+    <li>2 to 8 players join via mobile web controllers.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Drawing Phase</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Each player is assigned <strong>2 random drawing prompts</strong>.</li>
+    <li>Each prompt generates a secret underlying artwork value ($100 – $10,000 range).</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Secret Intel Phase</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Each player receives <strong>1 secret intel tip</strong> on their controller screen regarding an upcoming artwork.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Bidding / Auction Phase</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Max 8 total artworks selected at random per game session.</li>
+    <li>2-minute max timer per auction lot (resets to 5s if bid placed in final seconds).</li>
+    <li>Real-time bidding, Screw Attacks, Emergency Loans, and Live Emoji Reactions.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Final Reveal &amp; Settlement Phase</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Portfolio valuation reveal for each player.</li>
+    <li>Repayment of Emergency Loans (-$3,500 per loan taken).</li>
+    <li>Calculation of final net worth and victory leaderboard.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🧮 4. Core Mathematical Specifications</h2>
+    <h3 class="heading-h3">Bidding &amp; Screw Mechanics</h3>
+    <ul class="list">
+    <li><strong>Base Bid Increment</strong>: Minimum +$100 over current bid.</li>
+    <li><strong>Screw Attack Forced Bid</strong>: Current Bid + $200.</li>
+    <li><strong>Low Balance Screw Limit</strong>: If target player&#039;s cash is less than <code class="inline-code">Current Bid + $200</code>, the forced bid takes all remaining cash (<code class="inline-code">Target Balance</code>), without triggering automatic loan execution.</li>
+    </ul>
+    <h3 class="heading-h3">Financial Calculations</h3>
+    <ul class="list">
+    <li><strong>Artist Cut</strong>: $\text{Artist Commission} = 0.20 \times \text{Winning Bid}$ (Paid immediately to creator).</li>
+    <li><strong>Loan Liquidity</strong>: $+\$2,500$ Cash upfront.</li>
+    <li><strong>Loan Penalty</strong>: $-\$3,500$ Debt per loan (Max 2 loans per game).</li>
+    <li><strong>Final Net Worth</strong>:</li>
+    </ul>
+    <p class="paragraph">  $$\text{Final Net Worth} = \text{Remaining Cash} + \text{Total Underlying Portfolio Value} + \text{Total Commissions Earned} - (3,500 \times \text{Loans Taken})$$</p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🎨 5. Design &amp; Technical Constraints</h2>
+    <ul class="list">
+    <li><strong>Aesthetic</strong>: Minimalist high-end Perplexity design system (<code class="inline-code">font-black</code> bold headings, sleek dark Obsidian <code class="inline-code">#090D16</code> palette, <code class="inline-code">rounded-[32px]</code> containers, glassmorphism UI).</li>
+    <li><strong>Audio System</strong>: Dual Web Audio API sound engine (<code class="inline-code">soundEngine.js</code>) running synthesized audio (Gavel, Tick, Cash, Siren, Fanfare) on <strong>both Host screen and Phone Controllers</strong>.</li>
+    <li><strong>Network Compatibility</strong>: Server and client designed for local hosting + ngrok tunneling support (<code class="inline-code">CORS</code> friendly socket handling, dynamic origin QR code generation).</li>
+    <li><strong>Architecture</strong>:</li>
+    <li>Express.js + Socket.io backend (<code class="inline-code">server.js</code>).</li>
+    <li>React + Vite + Vanilla CSS frontend (<code class="inline-code">client/src/</code>).</li>
+    </ul>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

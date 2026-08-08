@@ -18,7 +18,7 @@ const LobbyScreen = ({ playerInfo, roomCode }) => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <h2 className="text-3xl font-bold mb-2 font-accent text-white">Welcome, <span className="text-amber-400">{playerInfo?.name}</span></h2>
+          <h2 className="text-3xl font-bold mb-2 font-primary text-white">Welcome, <span className="text-amber-400">{playerInfo?.name}</span></h2>
           <p className="text-slate-400 text-sm mb-8">You are registered as a VIP bidder.</p>
         </motion.div>
         

@@ -33,7 +33,7 @@ const JoinScreen = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <h1 className="font-accent text-5xl font-bold text-slate-800 mb-2 tracking-wide">
+          <h1 className="font-primary text-5xl font-bold text-slate-800 mb-2 tracking-wide">
             Nash Auction
           </h1>
           <p className="text-amber-600 mb-10 uppercase tracking-[0.3em] text-xs font-bold">Fine Art & Strategy</p>

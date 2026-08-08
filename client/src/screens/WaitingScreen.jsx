@@ -15,7 +15,7 @@ const WaitingScreen = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 className="text-3xl font-bold font-accent mb-2">Art Submitted</h2>
+        <h2 className="text-3xl font-bold font-primary mb-2">Art Submitted</h2>
         <p className="text-gray-500 mb-8">Your masterpiece is ready for auction.</p>
         
         <div className="flex items-center justify-center gap-3 text-gray-600 bg-white/50 p-4 rounded-xl">

@@ -25,10 +25,32 @@ const DrawingScreen = ({ prompts, setGameState }) => {
   const [currentLine, setCurrentLine] = useState(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(15);
   const svgRef = useRef(null);
 
   const currentColor = '#000000';
   const brushSize = 5;
+
+  useEffect(() => {
+    setTimeLeft(15);
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [currentPromptIndex]);
+
+  useEffect(() => {
+    if (timeLeft === 0 && !isSubmitting) {
+      handleSubmit();
+    }
+  }, [timeLeft, isSubmitting]);
 
   useEffect(() => {
     socket.on('submit_success', (data) => {
@@ -36,6 +58,7 @@ const DrawingScreen = ({ prompts, setGameState }) => {
         setCurrentPromptIndex(data.submittedCount);
         setLines([]);
         setIsSubmitting(false);
+        setTimeLeft(15);
       } else {
         setGameState('waitingAuction');
       }
@@ -129,10 +152,17 @@ const DrawingScreen = ({ prompts, setGameState }) => {
       className="w-full max-w-lg mt-4 flex flex-col h-[85vh] relative"
     >
       <div className="glass-card p-5 rounded-t-3xl text-center border-b-0 relative z-10">
-        <div className="inline-block bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full mb-2">
-          <p className="text-xs font-bold text-amber-400 uppercase tracking-[0.2em]">Commission {currentPromptIndex + 1}/2</p>
+        <div className="flex justify-between items-center mb-2 px-2">
+          <div className="inline-block bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+            <p className="text-xs font-bold text-amber-400 uppercase tracking-[0.2em]">Commission {currentPromptIndex + 1}/2</p>
+          </div>
+          <div className={`px-3 py-1 rounded-full text-xs font-bold tracking-wider font-mono ${
+            timeLeft <= 5 ? 'bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse' : 'bg-slate-800 text-slate-300 border border-slate-700'
+          }`}>
+            ⏱️ {timeLeft}s
+          </div>
         </div>
-        <h2 className="text-2xl font-bold font-accent mt-1 text-white tracking-wide">{prompt}</h2>
+        <h2 className="text-2xl font-bold font-primary mt-1 text-slate-900 tracking-wide">{prompt}</h2>
       </div>
 
       <div className="flex-1 bg-slate-50 relative overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] border-x-4 border-slate-700 touch-none z-10">

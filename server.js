@@ -9,6 +9,7 @@ const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');
 const path = require('path');
+const { getNgrokUrl } = require('./utils/ngrokDetector.cjs');
 
 const app = express();
 const server = http.createServer(app);
@@ -143,13 +144,15 @@ io.on('connection', (socket) => {
   });
 
   // Host creates a room
-  socket.on('create_room', () => {
+  socket.on('create_room', async () => {
     const roomCode = generateRoomCode();
+    const ngrokUrl = await getNgrokUrl();
 
     rooms[roomCode] = {
       roomId: roomCode,
       gameState: 'LOBBY',
       hostSocketId: socket.id,
+      ngrokUrl: ngrokUrl,
       players: {},
       artworks: [],
       auctionState: {
@@ -165,10 +168,11 @@ io.on('connection', (socket) => {
     socket.roomCode = roomCode;
     socket.isHost = true;
 
-    console.log(`Room created: ${roomCode} by ${socket.id}`);
+    console.log(`Room created: ${roomCode} by ${socket.id} (ngrokUrl: ${ngrokUrl || 'none'})`);
 
     socket.emit('room_created', {
       roomCode: roomCode,
+      ngrokUrl: ngrokUrl,
       message: 'Room created successfully'
     });
   });
@@ -191,11 +195,18 @@ io.on('connection', (socket) => {
       return;
     }
 
+    // Limit maximum players to 5 per room
+    if (Object.keys(rooms[roomCode].players).length >= 5) {
+      socket.emit('error', { message: 'Room is full! Maximum 5 players allowed.' });
+      return;
+    }
+
     // Add player to room
     rooms[roomCode].players[socket.id] = {
       socketId: socket.id,
       name: name,
       cash: 5000,
+      screwTokens: 1,
       inventory: [],
       avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${socket.id}`
     };
@@ -244,6 +255,7 @@ io.on('connection', (socket) => {
 
     rooms[roomCode].gameState = 'DRAWING';
     rooms[roomCode].artworks = []; // Reset artworks
+    rooms[roomCode].drawingTimer = 15;
 
     // Assign 2 prompts to each player
     const usedPrompts = [];
@@ -266,7 +278,8 @@ io.on('connection', (socket) => {
 
     io.to(roomCode).emit('phase_change', {
       phase: 'DRAWING',
-      message: 'Time to create your masterpieces!'
+      timer: 15,
+      message: 'Time to create your masterpieces! You have 15 seconds per drawing.'
     });
   });
 
@@ -530,6 +543,10 @@ function generateSecretIntel(artwork) {
 
     console.log(`⚡ ${attacker.name} SCREWED ${target.name}! Immediate forced bid $${forcedBid}`);
 
+    socket.emit('screw_used_success', {
+      screwTokens: attacker.screwTokens
+    });
+
     io.to(roomCode).emit('screw_activated', {
       attackerName: attacker.name,
       targetName: target.name,
@@ -642,7 +659,6 @@ function startAuctionRound(roomCode) {
   // Send artwork and active player list to all players
   const playerList = Object.values(room.players).map(p => ({ socketId: p.socketId, name: p.name }));
   Object.keys(room.players).forEach(playerId => {
-    room.players[playerId].screwTokens = 1; // Reset 1 Screw Token per auction round
     const isArtist = playerId === currentArt.artistSocketId;
 
     // Generate hint: for non-artists, show the prompt + estimated value range
@@ -667,6 +683,10 @@ function startAuctionRound(roomCode) {
         hint: hint, // Only shown to non-artists
         isYourArt: isArtist
       },
+      currentBid: 0,
+      highestBidder: 'None',
+      timeLeft: 15,
+      screwTokens: room.players[playerId].screwTokens !== undefined ? room.players[playerId].screwTokens : 1,
       roundNumber: room.auctionState.currentArtIndex + 1,
       totalRounds: room.artworks.length,
       yourCash: room.players[playerId].cash,
@@ -739,8 +759,9 @@ function endAuctionRound(roomCode) {
 
     // 20% Artist Royalty payout
     const artistId = currentArt.artistSocketId;
+    let commission = 0;
     if (artistId && room.players[artistId]) {
-      const commission = Math.floor(finalPrice * 0.20);
+      commission = Math.floor(finalPrice * 0.20);
       room.players[artistId].commissions = (room.players[artistId].commissions || 0) + commission;
       room.players[artistId].cash += commission;
     }
@@ -749,7 +770,7 @@ function endAuctionRound(roomCode) {
     currentArt.soldTo = winnerId;
     currentArt.soldPrice = finalPrice;
 
-    console.log(`Artwork sold to ${room.players[winnerId].name} for $${finalPrice}`);
+    console.log(`Artwork sold to ${room.players[winnerId].name} for $${finalPrice} (Artist Royalty: $${commission})`);
   } else {
     console.log(`No bids placed for artwork ${currentArt.id}`);
   }
@@ -757,7 +778,12 @@ function endAuctionRound(roomCode) {
   // Broadcast round result individually to players so they get their specific profit/net worth
   Object.keys(room.players).forEach(playerId => {
     const isWinner = playerId === winnerId;
-    const playerProfit = isWinner ? (currentArt.trueValue - finalPrice) : 0;
+    const isArtist = playerId === currentArt.artistSocketId;
+    const royaltyEarned = (isArtist && winnerId) ? Math.floor(finalPrice * 0.20) : 0;
+    
+    // Total profit for this round includes trading profit (if winner) + royalty commission (if artist)
+    const tradingProfit = isWinner ? (currentArt.trueValue - finalPrice) : 0;
+    const playerProfit = tradingProfit + royaltyEarned;
 
     io.to(playerId).emit('round_result', {
       artwork: {
@@ -769,6 +795,8 @@ function endAuctionRound(roomCode) {
         soldPrice: finalPrice
       },
       profit: playerProfit,
+      royaltyEarned: royaltyEarned,
+      isArtist: isArtist,
       newNetWorth: room.players[playerId].cash
     });
   });

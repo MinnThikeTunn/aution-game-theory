@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">📄 Feature Spec: Nash Auction V2 (Bidiots Party Edition)</h1>
+    <h2 class="heading-h2">Problem Statement</h2>
+    <p class="paragraph">Players of Nash Auction currently experience a basic auction loop with symmetric information and limited tactical interactions. Without asymmetric secret market intel, tactical attack items, debt leverage mechanisms, or prompt variation, game sessions lack high-stakes strategic depth, dynamic comeback mechanics, and the hilarious chaos typical of Jackbox-style party games like <em>Bidiots</em>.</p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">Solution</h2>
+    <p class="paragraph">Upgrade Nash Auction to <strong>Version 2 (Bidiots Party Edition)</strong>:</p>
+    <ol class="list">
+    <li><strong>Dual Prompt Drawing Phase</strong>: Each player draws <strong>2 random prompts</strong>, creating up to 8 total auction lots per game.</li>
+    <li><strong>Asymmetric Secret Intel Phase</strong>: Each player receives <strong>1 private secret tip</strong> on their phone controller before auctions begin (market range appraisal, counterfeit warning, masterpiece alert, or artist identity tip).</li>
+    <li><strong>Screw Attack Engine</strong>: Each player receives <strong>1 Screw Token per auction round</strong> to force a targeted opponent into an immediate +$200 forced bid.</li>
+    <li><strong>Emergency Bank Loans</strong>: Players can take up to 2 loans ($2,500 cash / -$3,500 end-game debt penalty) when liquidity is needed.</li>
+    <li><strong>Artist Royalty Cut</strong>: 20% instant cash commission paid to the original artist whenever their artwork sells.</li>
+    <li><strong>Live Audience Emoji Cannon &amp; Dual Synthesized Web Audio SFX</strong>: Floating emoji reactions on the Host screen and synthesized Web Audio sound effects played on both Host and Phone controllers.</li>
+    <li><strong>Perplexity Aesthetic &amp; Dynamic Host QR Code</strong>: Dark Obsidian theme, <code class="inline-code">rounded-[32px]</code> containers, <code class="inline-code">font-black</code> typography, and automatic host QR code rendering pointing to active host URL (ngrok compatible).</li>
+    </ol>
+    <hr class="divider"/>
+    <h2 class="heading-h2">User Stories</h2>
+    <ol class="list">
+    <li>As a host, I want the lobby to generate a QR code pointing to the active host URL (including ngrok links), so that players can quickly join on mobile devices.</li>
+    <li>As a player, I want to receive 2 distinct drawing prompts during the drawing phase, so that there is a larger and more varied art catalog to bid on.</li>
+    <li>As a player, I want to view my secret intel tip on my phone controller before bidding starts, so that I have private market information about an artwork.</li>
+    <li>As a player, I want to see accurate valuation ranges in my secret intel, so that I can estimate the profit margin of specific paintings.</li>
+    <li>As a player, I want to receive counterfeit warnings in my secret intel, so that I can avoid overpaying or trick opponents into bidding on trash art.</li>
+    <li>As a player, I want to receive masterpiece alerts in my secret intel, so that I can stealthily acquire high-value art below market price.</li>
+    <li>As a player, I want to receive artist identity intel, so that I can target artwork drawn by myself or rivals to earn/deny commissions.</li>
+    <li>As a player, I want to use my Screw Attack token during an auction round, so that I can force my targeted rival to place an immediate +$200 bid.</li>
+    <li>As a target player who gets screwed, I want the system to force my bid up to my available cash balance if I have less than the full +$200 increment, so that I am not automatically forced into debt against my will.</li>
+    <li>As a player with low cash, I want to take an Emergency Bank Loan ($2,500 cash for $3,500 debt), so that I can stay competitive in high-value auctions.</li>
+    <li>As an artist, I want to automatically receive a 20% cash commission whenever an artwork I drew is purchased at auction, so that I am rewarded for creating desirable art.</li>
+    <li>As a player, I want to tap reaction emojis (😂, 💸, 💩, 😱, 🔥, 🤡) on my phone controller during auctions, so that floating animated emojis explode across the main Host display in real time.</li>
+    <li>As a player and host, I want synthesized Web Audio SFX (gavel, countdown tick, cash chime, screw siren, victory fanfare) to play on both Host and mobile devices, so that the game feels vibrant without loading heavy audio files.</li>
+    <li>As a player, I want the end-game leaderboard to calculate net worth as <code class="inline-code">Cash + Portfolio Value + Artist Commissions - Loan Repayments</code>, so that the true winner is determined fairly.</li>
+    </ol>
+    <hr class="divider"/>
+    <h2 class="heading-h2">Implementation Decisions</h2>
+    <h3 class="heading-h3">Modules &amp; Socket API Contracts</h3>
+    <ol class="list">
+    <li><strong>Room State &amp; Socket Protocol (<code class="inline-code">server.js</code>)</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Extend room state model to handle <code class="inline-code">drawings</code> array (2 per player), <code class="inline-code">secretIntel</code> map (1 per player), <code class="inline-code">screwTokens</code> map (1 per round per player), and <code class="inline-code">loansTaken</code> map (max 2 per game).</li>
+    <li>New socket events:</li>
+    <li><code class="inline-code">submit_drawings</code>: Client $\rightarrow$ Server (<code class="inline-code">{ drawings: [{ prompt, imageData }] }</code>).</li>
+    <li><code class="inline-code">screw_player</code>: Client $\rightarrow$ Server (<code class="inline-code">{ targetPlayerId }</code>).</li>
+    <li><code class="inline-code">screw_activated</code>: Server $\rightarrow$ Room (<code class="inline-code">{ attackerId, targetId, forcedBid }</code>).</li>
+    <li><code class="inline-code">take_bank_loan</code>: Client $\rightarrow$ Server (<code class="inline-code">{}</code> $\rightarrow$ returns <code class="inline-code">{ cash, loansTaken }</code>).</li>
+    <li><code class="inline-code">send_reaction</code>: Client $\rightarrow$ Server (<code class="inline-code">{ emoji }</code>).</li>
+    <li><code class="inline-code">audience_reaction</code>: Server $\rightarrow$ Host (<code class="inline-code">{ emoji, playerName }</code>).</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Intel Engine Logic (<code class="inline-code">server.js</code>)</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Art true values generated between $100 and $10,000.</li>
+    <li>Counterfeit threshold: $&lt; \$300$. Masterpiece threshold: $&gt; \$8,500$.</li>
+    <li>Appraised range: $[\text{True Value} \times 0.85, \text{True Value} \times 1.15]$.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Client Screens (<code class="inline-code">client/src/screens/</code>)</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li><code class="inline-code">LobbyScreen.jsx</code> &amp; <code class="inline-code">HostScreen.jsx</code>: Dynamic QRCode generation (<code class="inline-code">qrcode.react</code>) based on <code class="inline-code">window.location.origin</code> (supports ngrok).</li>
+    <li><code class="inline-code">DrawingScreen.jsx</code>: Dual-step drawing flow for 2 prompts per player.</li>
+    <li><code class="inline-code">SecretIntelScreen.jsx</code>: Controller-only private intel display screen before bidding starts.</li>
+    <li><code class="inline-code">AuctionScreen.jsx</code> &amp; <code class="inline-code">HostScreen.jsx</code>: Real-time Screw Attack button, Emergency Loan button, Emoji Cannon bar, and timer (2 mins per lot max).</li>
+    <li><code class="inline-code">FinalResultsScreen.jsx</code>: Itemized net worth table breakdown.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Web Audio Sound Engine (<code class="inline-code">client/src/utils/soundEngine.js</code>)</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Zero-dependency Web Audio API synthesizer for <code class="inline-code">playGavel()</code>, <code class="inline-code">playTick()</code>, <code class="inline-code">playCash()</code>, <code class="inline-code">playScrew()</code>, and <code class="inline-code">playFanfare()</code>.</li>
+    </ul>
+    <ol class="list">
+    <li><strong>Design System</strong>:</li>
+    </ol>
+    <ul class="list">
+    <li>Preserve existing project design system, CSS styling, and screen layouts; extend seamlessly without rewriting UI components.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">Testing Decisions</h2>
+    <ul class="list">
+    <li><strong>What Makes a Good Test</strong>: Tests focus exclusively on observable socket payloads, mathematical settlement algorithms, and state transitions, without asserting on private internal variables.</li>
+    <li><strong>Modules Tested</strong>: <code class="inline-code">server.js</code> socket event handlers (Drawing submission, Intel distribution, Screw Attack calculations, Bank Loans, Artist Commissions, and Final Net Worth calculations).</li>
+    <li><strong>Prior Art</strong>: Socket integration tests using <code class="inline-code">socket.io-client</code> against in-memory game room states (<code class="inline-code">test_game.cjs</code>).</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">Out of Scope</h2>
+    <ul class="list">
+    <li>Third-party social login integration (players join via nickname + room code).</li>
+    <li>External mp3 audio asset loading (all sound effects generated via Web Audio API).</li>
+    <li>Custom vector canvas drawing tools beyond base brush color and thickness.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">Further Notes</h2>
+    <ul class="list">
+    <li>Network configuration: <code class="inline-code">server.js</code> CORS settings set to <code class="inline-code">*</code> to ensure seamless tunneling via ngrok.</li>
+    <li>Maximum artworks auctioned per game session capped at 8 (or total drawings submitted if fewer than 4 players).</li>
+    </ul>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

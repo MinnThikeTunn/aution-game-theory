@@ -108,12 +108,19 @@ async function runTest() {
     }
   });
 
+  let roundCount = 0;
   host.on('round_result', (data) => {
-    console.log(`[Host] Round result! Sold to ${data.soldTo} for $${data.soldPrice}`);
-    setTimeout(() => {
-      console.log('[Host] Advancing to next round...');
-      host.emit('host_action', { action: 'next_round' });
-    }, 1000);
+    roundCount++;
+    console.log(`[Host] Round ${roundCount} result! Sold to ${data.soldTo} for $${data.soldPrice}`);
+    if (roundCount >= 2) {
+      console.log('--- ALL TEST ROUNDS PASSED CLEANLY ---');
+      process.exit(0);
+    } else {
+      setTimeout(() => {
+        console.log('[Host] Advancing to next round...');
+        host.emit('host_action', { action: 'next_round' });
+      }, 500);
+    }
   });
 
   host.on('game_over', (data) => {

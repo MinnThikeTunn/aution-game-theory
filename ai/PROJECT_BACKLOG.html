@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT BACKLOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">Master Project Backlog &amp; Roadmap</h1>
+    <p class="paragraph"><strong>Maintained by:</strong> <code class="inline-code">notetaker</code> &amp; <code class="inline-code">pm_orchestrator</code></p>
+    <p class="paragraph"><strong>Project:</strong> <code class="inline-code">bodbjanar</code> / <code class="inline-code">aution-game-theory</code></p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🚀 Sprint 1: High-Priority Enhancements (Path to 100/100)</h2>
+    <h3 class="heading-h3">🎨 Design &amp; UX (<code class="inline-code">ux_designer_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Upgrade UI components to <code class="inline-code">rounded-[32px]</code> cards with glassmorphism overlays.</li>
+    <li>[ ] Add smooth CSS animations for real-time bid updates and leaderboards.</li>
+    <li>[ ] Add dark-mode accent color system (emerald/violet neon accents on obsidian slate).</li>
+    </ul>
+    <h3 class="heading-h3">🔒 Security &amp; Backend (<code class="inline-code">security_architect_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Add HTML/XSS sanitization helper for player nicknames and room names.</li>
+    <li>[ ] Enforce server-side validation that bids originate from active room participants with sufficient balance.</li>
+    <li>[ ] Implement socket event rate-limiting middleware.</li>
+    </ul>
+    <h3 class="heading-h3">💰 Financial &amp; Monetization (<code class="inline-code">finance_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Implement bid validation rules to prevent negative bid amounts or integer overflow.</li>
+    <li>[ ] Add room telemetry to monitor active player session duration and token expenditure.</li>
+    <li>[ ] Design house commission fee logic (e.g., 5% transaction tax per completed auction).</li>
+    </ul>
+    <h3 class="heading-h3">🛠️ Technical &amp; Architecture (<code class="inline-code">frontend_architect_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Implement socket event payload schema validation.</li>
+    <li>[ ] Add explicit socket reconnection handler on the client side.</li>
+    <li>[ ] Add unit tests for room management and auction bid validation functions.</li>
+    </ul>
+    <h3 class="heading-h3">🧪 QA &amp; Edge Cases (<code class="inline-code">qa_edgecase_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Add anti-snipe timer extension logic in server auction loop.</li>
+    <li>[ ] Add disconnect recovery fallback for room hosts.</li>
+    <li>[ ] Test rapid multi-tab browser client stress scenario.</li>
+    </ul>
+    <h3 class="heading-h3">✍️ Copywriting &amp; Messaging (<code class="inline-code">copywriter_specialist</code>)</h3>
+    <ul class="list">
+    <li>[ ] Update bidding button labels to reflect dynamic action state.</li>
+    <li>[ ] Friendly toast notifications for bid success, outbid warnings, and winning announcements.</li>
+    <li>[ ] Add welcoming onboarding micro-tips on room lobby cards.</li>
+    </ul>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

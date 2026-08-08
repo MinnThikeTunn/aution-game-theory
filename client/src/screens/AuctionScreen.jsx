@@ -50,26 +50,20 @@ const AuctionScreen = ({ auctionData }) => {
     >
       <div className="absolute -inset-4 bg-gradient-to-br from-amber-500/20 via-indigo-500/10 to-transparent rounded-[2.5rem] blur-xl opacity-60 pointer-events-none animate-pulse"></div>
 
-      <div className="glass-card p-6 rounded-3xl relative overflow-hidden border border-slate-700/60 shadow-2xl">
-        <h2 className="text-3xl font-bold font-accent text-center mb-6 text-white drop-shadow-md">Place Your Bid</h2>
+      <div className="glass-card p-6 rounded-3xl relative overflow-hidden border-2 border-amber-500/40 shadow-xl">
+        <h2 className="text-4xl font-black font-accent text-center mb-6 text-slate-900">Place Your Bid</h2>
         
         {artwork.isYourArt && (
-          <div className="bg-amber-500/20 border border-amber-500/50 text-amber-400 text-center py-1.5 px-4 rounded-full text-xs font-bold uppercase tracking-widest mb-6 w-max mx-auto shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+          <div className="bg-amber-100 border-2 border-amber-600 text-amber-900 text-center py-1.5 px-4 rounded-full text-xs font-black uppercase tracking-widest mb-6 w-max mx-auto shadow-sm">
             This is your artwork
           </div>
         )}
 
-        <div className="relative mb-8 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] border-[6px] border-slate-800 bg-white">
-          {/* Ornate corner pieces */}
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-amber-500 z-10"></div>
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-amber-500 z-10"></div>
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-amber-500 z-10"></div>
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-amber-500 z-10"></div>
-          
+        <div className="relative mb-8 rounded-2xl overflow-hidden shadow-md border-4 border-amber-600 bg-white">
           <img src={artwork.imageData} alt="Artwork" className="w-full h-48 object-contain" />
           <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-8 pb-3 px-4 text-white">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mb-0.5">Artist</p>
-            <p className="font-bold text-lg leading-none">{artwork.artistName}</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-400 font-black mb-0.5">Artist</p>
+            <p className="font-black text-xl leading-none">{artwork.artistName}</p>
           </div>
         </div>
 
@@ -77,34 +71,34 @@ const AuctionScreen = ({ auctionData }) => {
           <motion.div 
             initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="bg-slate-800/60 p-4 rounded-2xl mb-8 border border-slate-700/50 relative overflow-hidden"
+            className="bg-amber-50 p-4 rounded-2xl mb-8 border-2 border-amber-500/40 relative overflow-hidden"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold mb-1 ml-2">Market Analysis</h4>
-            <p className="text-slate-200 font-medium ml-2">{artwork.hint}</p>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-600"></div>
+            <h4 className="text-xs uppercase tracking-[0.2em] text-slate-700 font-black mb-1 ml-2">Market Analysis</h4>
+            <p className="text-slate-900 font-black ml-2 text-base">{artwork.hint}</p>
           </motion.div>
         )}
 
         <div className="grid grid-cols-2 gap-4 mb-8">
-          <div className="bg-slate-800/40 p-4 rounded-2xl text-center border border-slate-700/50">
-            <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Current Bid</p>
+          <div className="bg-amber-50/60 p-4 rounded-2xl text-center border-2 border-slate-200">
+            <p className="text-xs uppercase tracking-widest text-slate-700 font-black mb-1">Current Bid</p>
             <motion.p 
               key={currentBid}
-              initial={{ scale: 1.3, color: '#FDE68A' }}
-              animate={{ scale: 1, color: '#F8FAFC' }}
-              className="text-3xl font-bold font-accent text-white"
+              initial={{ scale: 1.3 }}
+              animate={{ scale: 1 }}
+              className="text-4xl font-black font-accent text-slate-900"
             >
               ${currentBid}
             </motion.p>
           </div>
-          <div className="bg-slate-800/40 p-4 rounded-2xl text-center border border-slate-700/50 relative overflow-hidden">
+          <div className="bg-amber-50/60 p-4 rounded-2xl text-center border-2 border-slate-200 relative overflow-hidden">
             {timeLeft <= 5 && <div className="absolute inset-0 bg-red-500/10 animate-pulse"></div>}
-            <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Time Left</p>
+            <p className="text-xs uppercase tracking-widest text-slate-700 font-black mb-1">Time Left</p>
             <motion.p 
               key={timeLeft}
               animate={{ scale: timeLeft <= 5 ? [1, 1.15, 1] : 1 }}
               transition={{ repeat: timeLeft <= 5 ? Infinity : 0, duration: 1 }}
-              className={`text-3xl font-bold font-accent relative z-10 ${timeLeft <= 5 ? 'text-red-400 drop-shadow-[0_0_8px_rgba(248,113,113,0.8)]' : 'text-amber-400'}`}
+              className={`text-4xl font-black font-accent relative z-10 ${timeLeft <= 5 ? 'text-red-600' : 'text-amber-800'}`}
             >
               {timeLeft}s
             </motion.p>
@@ -113,12 +107,12 @@ const AuctionScreen = ({ auctionData }) => {
 
         <div className="flex justify-between items-end mb-6 px-1">
           <div>
-            <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">Highest Bidder</p>
-            <p className="font-bold text-white text-lg truncate max-w-[150px]">{highestBidder}</p>
+            <p className="text-xs text-slate-700 font-black uppercase tracking-wider mb-1">Highest Bidder</p>
+            <p className="font-black text-slate-900 text-xl truncate max-w-[150px]">{highestBidder}</p>
           </div>
-          <div className="bg-slate-800 border border-slate-600 text-white px-4 py-2 rounded-xl text-right">
-            <span className="block text-[10px] uppercase tracking-widest text-amber-400/80 mb-0.5">Available Funds</span>
-            <span className="font-bold text-lg">${yourCash}</span>
+          <div className="bg-amber-100 border-2 border-amber-600 text-slate-900 px-4 py-2 rounded-xl text-right">
+            <span className="block text-xs uppercase tracking-widest text-amber-800 font-black mb-0.5">Available Funds</span>
+            <span className="font-black text-xl">${yourCash}</span>
           </div>
         </div>
 

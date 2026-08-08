@@ -100,12 +100,12 @@ const HostScreen = () => {
     <div className="w-full max-w-6xl mx-auto mt-4 px-4">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-5xl font-bold font-accent text-white tracking-wide drop-shadow-lg">Auction Desk</h1>
-          <p className="text-amber-400/80 uppercase tracking-[0.2em] text-sm mt-2 font-semibold">Room Code: <span className="text-white text-2xl ml-2 tracking-widest bg-slate-800/50 px-3 py-1 rounded-lg border border-amber-500/30">{roomCode}</span></p>
+          <h1 className="text-6xl font-black font-accent text-slate-900 tracking-wide">Auction Desk</h1>
+          <p className="text-amber-700 uppercase tracking-[0.2em] text-base mt-2 font-black">Room Code: <span className="text-slate-900 text-3xl ml-2 tracking-widest bg-amber-100 px-4 py-1.5 rounded-lg border-2 border-amber-600 font-black">{roomCode}</span></p>
         </div>
-        <div className="glass-card px-6 py-4 rounded-xl flex flex-col items-center min-w-[120px]">
-          <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">VIP Guests</p>
-          <p className="text-3xl font-bold text-white">{players.length}</p>
+        <div className="glass-card px-8 py-5 rounded-2xl flex flex-col items-center min-w-[140px] border-2 border-amber-500/50 shadow-md">
+          <p className="text-xs text-slate-700 font-black uppercase tracking-wider mb-1">VIP Guests</p>
+          <p className="text-4xl font-black text-slate-900">{players.length}</p>
         </div>
       </div>
 
@@ -118,14 +118,14 @@ const HostScreen = () => {
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-8 flex flex-col items-center z-10">
                 <div className="relative">
                   <div className="absolute inset-0 border-4 border-amber-500/30 rounded-full animate-ping"></div>
-                  <div className="w-32 h-32 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-32 h-32 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
                 </div>
-                <h2 className="text-3xl font-accent text-white">The lobby is open...</h2>
+                <h2 className="text-4xl font-accent font-black text-slate-900">The lobby is open...</h2>
                 <motion.button 
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={startGame}
-                  className="bg-gradient-to-r from-amber-600 to-amber-500 text-slate-900 px-10 py-4 rounded-xl font-bold text-xl uppercase tracking-wider hover:from-amber-500 hover:to-amber-400 transition shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:shadow-[0_0_30px_rgba(245,158,11,0.7)]"
+                  className="bg-amber-500 text-slate-900 px-10 py-5 rounded-2xl font-black text-2xl uppercase tracking-wider hover:bg-amber-400 transition shadow-lg border-2 border-amber-600 font-primary"
                 >
                   Commence Event
                 </motion.button>
@@ -134,23 +134,23 @@ const HostScreen = () => {
 
             {gameState === 'DRAWING' && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 w-full max-w-md mx-auto z-10">
-                <h2 className="text-4xl font-accent font-bold text-white mb-2">Creation Phase</h2>
-                <p className="text-slate-400 mb-8">Artists are preparing their masterpieces.</p>
+                <h2 className="text-5xl font-accent font-black text-slate-900 mb-2">Creation Phase</h2>
+                <p className="text-slate-700 text-lg font-bold mb-8">Artists are preparing their masterpieces.</p>
                 
-                <div className="w-full bg-slate-800 rounded-full h-6 mb-2 border border-slate-600 overflow-hidden p-1">
+                <div className="w-full bg-slate-200 rounded-full h-7 mb-2 border-2 border-slate-400 overflow-hidden p-1">
                   <div 
-                    className="bg-gradient-to-r from-amber-600 to-amber-400 h-full rounded-full transition-all duration-700 ease-out relative" 
+                    className="bg-amber-500 h-full rounded-full transition-all duration-700 ease-out relative" 
                     style={{ width: `${totalExpected ? (artworksSubmitted / totalExpected) * 100 : 0}%` }}
                   >
-                    <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                    <div className="absolute inset-0 bg-white/30 animate-pulse"></div>
                   </div>
                 </div>
-                <p className="font-bold text-slate-300 tracking-wider"><span className="text-amber-400 text-xl">{artworksSubmitted}</span> / {totalExpected} Appraisals Ready</p>
+                <p className="font-black text-slate-900 text-xl tracking-wider"><span className="text-amber-700 text-2xl">{artworksSubmitted}</span> / {totalExpected} Appraisals Ready</p>
                 
-                <div className="mt-12 pt-8 border-t border-slate-700">
+                <div className="mt-12 pt-8 border-t border-slate-300">
                   <button 
                     onClick={startAuction}
-                    className="text-slate-400 hover:text-white border border-slate-600 hover:border-amber-500 px-6 py-2 rounded-lg font-semibold text-sm transition"
+                    className="text-slate-700 hover:text-slate-900 border-2 border-slate-400 hover:border-amber-600 px-6 py-3 rounded-xl font-black text-base transition"
                   >
                     Force Skip to Auction
                   </button>
@@ -161,34 +161,28 @@ const HostScreen = () => {
             {gameState === 'BIDDING' && auctionData && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full z-10">
                 <div className="flex justify-between items-center mb-6 px-2">
-                  <h2 className="text-2xl font-accent font-bold text-slate-300">Lot {auctionData.roundNumber} <span className="text-slate-500 text-lg">of {auctionData.totalRounds}</span></h2>
+                  <h2 className="text-3xl font-accent font-black text-slate-900">Lot {auctionData.roundNumber} <span className="text-slate-600 text-xl font-bold">of {auctionData.totalRounds}</span></h2>
                   <motion.div 
-                    animate={auctionData.timeLeft <= 5 ? { scale: [1, 1.1, 1], color: ['#F59E0B', '#EF4444', '#F59E0B'] } : {}}
+                    animate={auctionData.timeLeft <= 5 ? { scale: [1, 1.1, 1] } : {}}
                     transition={{ repeat: auctionData.timeLeft <= 5 ? Infinity : 0, duration: 1 }}
-                    className={`px-4 py-2 rounded-lg font-bold text-3xl font-accent border ${auctionData.timeLeft <= 5 ? 'bg-red-500/20 border-red-500 text-red-500' : 'bg-slate-800/50 border-amber-500/50 text-amber-500'}`}
+                    className={`px-5 py-2.5 rounded-xl font-black text-4xl font-accent border-2 ${auctionData.timeLeft <= 5 ? 'bg-red-100 border-red-600 text-red-700' : 'bg-amber-100 border-amber-600 text-amber-900'}`}
                   >
                     {auctionData.timeLeft}s
                   </motion.div>
                 </div>
                 
-                <div className="bg-white p-6 rounded-xl shadow-2xl mb-8 flex justify-center border-[8px] border-slate-800 relative">
-                  {/* Ornate corners */}
-                  <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-amber-500"></div>
-                  <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-amber-500"></div>
-                  <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-amber-500"></div>
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-amber-500"></div>
-                  <img src={auctionData.imageData} alt="Current Auction" className="max-h-64 object-contain" />
+                <div className="bg-white p-6 rounded-2xl shadow-xl mb-8 flex justify-center border-4 border-amber-600 relative">
+                  <img src={auctionData.imageData} alt="Current Auction" className="max-h-72 object-contain" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-6">
-                  <div className="glass-card p-6 rounded-xl border border-slate-600 relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
-                    <p className="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">Current Bid</p>
-                    <p className="text-4xl font-bold text-white font-accent">${auctionData.currentBid}</p>
+                  <div className="glass-card p-6 rounded-2xl border-2 border-amber-500/50">
+                    <p className="text-sm uppercase tracking-widest text-slate-700 font-black mb-1">Current Bid</p>
+                    <p className="text-5xl font-black text-amber-700 font-accent">${auctionData.currentBid}</p>
                   </div>
-                  <div className="glass-card p-6 rounded-xl border border-slate-600">
-                    <p className="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">Highest Bidder</p>
-                    <p className="text-3xl font-bold text-amber-400 truncate">{auctionData.highestBidder || '---'}</p>
+                  <div className="glass-card p-6 rounded-2xl border-2 border-amber-500/50">
+                    <p className="text-sm uppercase tracking-widest text-slate-700 font-black mb-1">Highest Bidder</p>
+                    <p className="text-4xl font-black text-slate-900 truncate">{auctionData.highestBidder || '---'}</p>
                   </div>
                 </div>
               </motion.div>
@@ -196,20 +190,19 @@ const HostScreen = () => {
 
             {gameState === 'RESULT' && (
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-8 z-10">
-                <h2 className="text-5xl font-accent font-bold text-white">Lot Sold!</h2>
-                <p className="text-slate-400 text-lg">VIPs are reviewing their acquisitions.</p>
-                {/* Dummy button, next round is automated */}
-                <div className="inline-block mt-8 opacity-50">
-                   <div className="w-16 h-1 bg-amber-500 rounded-full mx-auto animate-pulse"></div>
-                   <p className="text-xs text-slate-500 uppercase mt-4 tracking-widest">Preparing next lot...</p>
+                <h2 className="text-6xl font-accent font-black text-slate-900">Lot Sold!</h2>
+                <p className="text-slate-700 text-2xl font-bold">VIPs are reviewing their acquisitions.</p>
+                <div className="inline-block mt-8">
+                   <div className="w-20 h-1.5 bg-amber-600 rounded-full mx-auto animate-pulse"></div>
+                   <p className="text-sm text-slate-700 font-black uppercase mt-4 tracking-widest">Preparing next lot...</p>
                 </div>
               </motion.div>
             )}
 
             {gameState === 'GAMEOVER' && (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="z-10">
-                <h2 className="text-6xl font-accent font-bold text-amber-500 mb-6 drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]">Gavel Down</h2>
-                <p className="text-slate-300 text-xl tracking-wider">The auction has concluded. Behold the final standings.</p>
+                <h2 className="text-6xl font-accent font-black text-amber-700 mb-6">Gavel Down</h2>
+                <p className="text-slate-900 text-2xl font-black tracking-wider">The auction has concluded. Behold the final standings.</p>
               </motion.div>
             )}
 
@@ -217,17 +210,17 @@ const HostScreen = () => {
         </div>
 
         {/* Right Column: Player List */}
-        <div className="glass-card p-6 rounded-2xl h-fit">
-          <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-700">
-            <h3 className="font-bold uppercase tracking-widest text-sm text-amber-400">Registry</h3>
+        <div className="glass-card p-6 rounded-2xl h-fit border-2 border-amber-500/40">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b-2 border-slate-200">
+            <h3 className="font-black uppercase tracking-widest text-base text-amber-800">Registry</h3>
             <span className="flex h-3 w-3 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-600"></span>
             </span>
           </div>
           
           {players.length === 0 ? (
-            <p className="text-slate-500 italic text-center py-8">Waiting for attendees...</p>
+            <p className="text-slate-600 font-bold italic text-center py-8 text-lg">Waiting for attendees...</p>
           ) : (
             <div className="space-y-4">
               {players.map((player, idx) => (
@@ -236,15 +229,14 @@ const HostScreen = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.1 }}
                   key={player.socketId || idx} 
-                  className="flex items-center p-3 bg-slate-800/40 rounded-xl border border-slate-700/50 hover:border-amber-500/30 transition-colors group"
+                  className="flex items-center p-3.5 bg-amber-50/50 rounded-xl border-2 border-slate-200 hover:border-amber-500 transition-colors group shadow-sm"
                 >
                   <div className="relative">
-                    <img src={player.avatar} alt="Avatar" className="w-12 h-12 rounded-full border-2 border-slate-600 bg-slate-800 mr-4 group-hover:border-amber-500 transition-colors" />
-                    <div className="absolute inset-0 rounded-full shadow-[0_0_10px_rgba(245,158,11,0)] group-hover:shadow-[0_0_10px_rgba(245,158,11,0.5)] transition-shadow"></div>
+                    <img src={player.avatar} alt="Avatar" className="w-14 h-14 rounded-full border-2 border-amber-500 bg-white mr-4" />
                   </div>
                   <div className="flex-1 overflow-hidden">
-                    <p className="font-bold text-slate-200 truncate tracking-wide">{player.name}</p>
-                    <p className="text-sm font-semibold text-amber-400/80">${player.cash}</p>
+                    <p className="font-black text-slate-900 text-lg truncate tracking-wide">{player.name}</p>
+                    <p className="text-base font-black text-amber-700">${player.cash}</p>
                   </div>
                 </motion.div>
               ))}

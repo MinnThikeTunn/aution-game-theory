@@ -33,10 +33,10 @@ const JoinScreen = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <h1 className="font-accent text-5xl font-bold text-white mb-2 tracking-wide drop-shadow-md">
+          <h1 className="font-accent text-5xl font-bold text-slate-800 mb-2 tracking-wide">
             Nash Auction
           </h1>
-          <p className="text-amber-400 mb-10 uppercase tracking-[0.3em] text-xs font-semibold">Fine Art & Strategy</p>
+          <p className="text-amber-600 mb-10 uppercase tracking-[0.3em] text-xs font-bold">Fine Art & Strategy</p>
         </motion.div>
         
         <form onSubmit={handleJoin} className="space-y-6">
@@ -46,10 +46,10 @@ const JoinScreen = () => {
               placeholder="Your Name" 
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
-              className="w-full p-4 rounded-xl border border-slate-600 bg-slate-800/50 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all peer"
+              className="w-full p-4 rounded-xl border border-amber-500/40 bg-white text-slate-900 placeholder-transparent focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all peer font-medium"
               required 
             />
-            <label className="absolute left-4 top-4 text-slate-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-1 peer-focus:text-xs peer-focus:text-amber-500 bg-slate-800/80 px-1 rounded-md transform -translate-y-3 pointer-events-none">
+            <label className="absolute left-4 top-4 text-slate-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-1 peer-focus:text-xs peer-focus:text-amber-600 bg-white px-1 rounded-md transform -translate-y-3 pointer-events-none font-semibold">
               Your Name
             </label>
           </div>
@@ -60,21 +60,21 @@ const JoinScreen = () => {
               placeholder="Room Code" 
               value={roomCode}
               onChange={(e) => setRoomCode(e.target.value)}
-              className="w-full p-4 rounded-xl border border-slate-600 bg-slate-800/50 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent uppercase transition-all peer"
+              className="w-full p-4 rounded-xl border border-amber-500/40 bg-white text-slate-900 placeholder-transparent focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent uppercase transition-all peer font-medium"
               maxLength="4"
               required 
             />
-            <label className="absolute left-4 top-4 text-slate-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-1 peer-focus:text-xs peer-focus:text-amber-500 bg-slate-800/80 px-1 rounded-md transform -translate-y-3 pointer-events-none">
+            <label className="absolute left-4 top-4 text-slate-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:top-1 peer-focus:text-xs peer-focus:text-amber-600 bg-white px-1 rounded-md transform -translate-y-3 pointer-events-none font-semibold">
               Room Code
             </label>
           </div>
           
           <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             type="submit" 
             disabled={loading}
-            className="w-full bg-gradient-to-r from-amber-600 to-amber-500 text-slate-900 py-4 rounded-xl font-bold uppercase tracking-wider hover:from-amber-500 hover:to-amber-400 transition-all disabled:opacity-50 mt-4 shadow-[0_0_15px_rgba(245,158,11,0.5)] hover:shadow-[0_0_25px_rgba(245,158,11,0.8)]"
+            className="w-full bg-amber-500 text-slate-900 py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-amber-400 transition-all disabled:opacity-50 mt-4 shadow-md font-primary"
           >
             {loading ? 'Entering...' : 'Enter Auction House'}
           </motion.button>

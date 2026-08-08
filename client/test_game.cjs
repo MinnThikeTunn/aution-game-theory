@@ -110,6 +110,10 @@ async function runTest() {
 
   host.on('round_result', (data) => {
     console.log(`[Host] Round result! Sold to ${data.soldTo} for $${data.soldPrice}`);
+    setTimeout(() => {
+      console.log('[Host] Advancing to next round...');
+      host.emit('host_action', { action: 'next_round' });
+    }, 1000);
   });
 
   host.on('game_over', (data) => {

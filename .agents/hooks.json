@@ -1,0 +1,17 @@
+{
+  "md-html-auto-converter": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/scripts/hook_md_to_html.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

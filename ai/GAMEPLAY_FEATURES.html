@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMEPLAY FEATURES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">🎨 Bidiots Party Auction Game – Features &amp; Gameplay Guide</h1>
+    <p class="paragraph">Inspired by <strong>Jackbox Party Pack 2: Bidiots</strong>, this document outlines the complete feature set, game theory mechanics, asymmetric intel systems, and UI/UX design specifications required to make <strong>Nash Auction</strong> an insanely addictive, chaotic, and strategic multiplayer party game.</p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🎮 1. Executive Summary &amp; Core Game Loop</h2>
+    <p class="paragraph">Nash Auction is a real-time, multi-device party game where players sketch custom drawings on their phones/controllers, receive private secret market intel, and compete in high-stakes art auctions to maximize their final net worth.</p>
+    <pre><code class="language-text">┌──────────┐     ┌──────────┐     ┌────────────────┐     ┌──────────┐     ┌──────────────┐
+│  LOBBY   │ ──&gt; │ DRAWING  │ ──&gt; │ SECRET INTEL   │ ──&gt; │ BIDDING  │ ──&gt; │ FINAL REVEAL │
+│ (Join)   │     │ (2 Prompts)    │ (Private Tips) │     │ (Auctions│     │ &amp; DEBT REPAY │
+└──────────┘     └──────────┘     └────────────────┘     └──────────┘     └──────────────┘</code></pre>
+    <hr class="divider"/>
+    <h2 class="heading-h2">💡 2. Asymmetric Information &amp; Secret Intel Engine</h2>
+    <p class="paragraph">In classic auctions, all players see the same artwork. What makes <strong>Bidiots</strong> addictive is <strong>Asymmetric Information</strong>—every player receives <strong>different, secret tips</strong> on their mobile controllers before bidding starts.</p>
+    <h3 class="heading-h3">Intel Types</h3>
+    <ol class="list">
+    <li><strong>📊 Appraisal Range</strong>: <em>&quot;Secret Intel: Appraised Market Value is $4,200 – $5,000&quot;</em> (Accurate estimate).</li>
+    <li><strong>⚠️ Counterfeit Warning</strong>: <em>&quot;Secret Intel: COUNTERFEIT! Value is under $300!&quot;</em> (Warns you to stay away or trick friends).</li>
+    <li><strong>🌟 Masterpiece Alert</strong>: <em>&quot;Secret Intel: RARE MASTERPIECE! True value is over $8,500!&quot;</em></li>
+    <li><strong>🎨 Artist Identity</strong>: <em>&quot;Secret Intel: Drawn by [Player Name]. If it sells high, they earn a 20% Royalty Commission!&quot;</em></li>
+    </ol>
+    <h3 class="heading-h3">Strategic Gameplay Impact</h3>
+    <ul class="list">
+    <li><strong>Bluffing</strong>: Players with trash intel can start bidding wars to force opponents into overpaying for worthless art.</li>
+    <li><strong>Stealth Buying</strong>: Players who know a piece is a masterpiece try to bid late and cheap to steal high-value assets.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">⚡ 3. Screw Attacks &amp; Emergency Bank Loans</h2>
+    <p class="paragraph">To keep auctions tense and give losing players a comeback mechanism, two dynamic tactical tools are available:</p>
+    <h3 class="heading-h3">⚡ Screw Attack (&quot;SCREW YOUR RIVAL&quot;)</h3>
+    <ul class="list">
+    <li><strong>Quantity</strong>: Each player receives <strong>1 Screw Token</strong> per game.</li>
+    <li><strong>Mechanic</strong>: Tap <code class="inline-code">⚡ SCREW [PLAYER NAME]</code> on your mobile screen during an active auction.</li>
+    <li><strong>Effect</strong>:</li>
+    <li>Automatically forces the targeted opponent to place an immediate forced bid (+$200 over current price).</li>
+    <li>Triggers a loud siren sound on all devices and displays a giant Host screen popup: <strong>&quot;⚡ PLAYER A SCREWED PLAYER B! FORCED BID $1,800!&quot;</strong></li>
+    <li>If no one outbids the target, they are stuck buying the lot!</li>
+    </ul>
+    <h3 class="heading-h3">🏦 Emergency Bank Loans ($2,500 Cash / $3,500 Debt)</h3>
+    <ul class="list">
+    <li><strong>Mechanic</strong>: Tap <code class="inline-code">🏦 TAKE $2,500 BANK LOAN</code> on your phone controller when cash is low.</li>
+    <li><strong>Effect</strong>:</li>
+    <li>Gives <strong>+$2,500 instant liquidity</strong> to keep bidding.</li>
+    <li>Incurs a <strong>-$3,500 Debt Repayment Penalty</strong> assessed at final standings.</li>
+    <li>Limit: Maximum 2 loans per player per game.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">💰 4. Artist Royalty Commissions</h2>
+    <ul class="list">
+    <li><strong>20% Artist Cut</strong>: When an artwork sells at auction, the player who originally drew it receives a <strong>20% Cash Commission</strong> added directly to their wallet.</li>
+    <li><strong>Incentive</strong>: Encourages artists to hype up their own artwork or manipulate bidding wars on their creations.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🔊 5. Web Audio SFX &amp; Live Audience Reaction Emoji Cannon</h2>
+    <h3 class="heading-h3">Synthesized Web Audio Sound Engine (<code class="inline-code">soundEngine.js</code>)</h3>
+    <p class="paragraph">Zero external assets required. Pure synthesized Web Audio API for zero latency and offline support:</p>
+    <ul class="list">
+    <li><strong>🔨 Wooden Gavel Bang</strong>: Triggers on bids and lot sales (<code class="inline-code">playGavel()</code>).</li>
+    <li><strong>⏱️ Urgent Countdown Tick</strong>: Ticks every second when timer $\le 5\text{s}$ (<code class="inline-code">playTick()</code>).</li>
+    <li><strong>🪙 Cash Cha-Ching</strong>: Multi-tone chime on winning auctions and receiving loans (<code class="inline-code">playCash()</code>).</li>
+    <li><strong>🚨 Screw Siren</strong>: High-pitched laser whistle on Screw attacks (<code class="inline-code">playScrew()</code>).</li>
+    <li><strong>🎺 Victory Fanfare</strong>: Celebratory chord progression on final leaderboard (<code class="inline-code">playFanfare()</code>).</li>
+    </ul>
+    <h3 class="heading-h3">Live Audience Emoji Cannon</h3>
+    <ul class="list">
+    <li><strong>Controller Reaction Bar</strong>: Live buttons for 😂, 💸, 💩, 😱, 🔥, 🤡.</li>
+    <li><strong>Host Display</strong>: Tapping an emoji fires animated, floating emoji particles across the main Host screen in real-time.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🎨 6. Design System &amp; Perplexity Aesthetic Guidelines</h2>
+    <p class="paragraph">Following strict UI/UX guidelines:</p>
+    <ul class="list">
+    <li><strong>Color Palette</strong>: Deep Obsidian (<code class="inline-code">#090D16</code>), Dark Slate (<code class="inline-code">#111827</code>), Warm Gold (<code class="inline-code">#F59E0B</code>), Indigo Glow (<code class="inline-code">#6366F1</code>).</li>
+    <li><strong>Typography</strong>: Ultra-bold <code class="inline-code">font-black</code> headings with clean <code class="inline-code">Inter</code> body text.</li>
+    <li><strong>Containers</strong>: Rounded 32px borders (<code class="inline-code">rounded-[32px]</code>) with glassmorphism blur filters.</li>
+    <li><strong>Animations</strong>: Framer Motion micro-animations for price jumps, countdown urgency, and card entries.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">📊 7. Final Scoring &amp; Leaderboard Calculation</h2>
+    <p class="paragraph">Final net worth is calculated at the conclusion of all auction rounds:</p>
+    <p class="paragraph">$$\text{Final Net Worth} = \text{Remaining Cash} + \text{Total Portfolio Value} + \text{Commissions} - (3,500 \times \text{Loans Taken})$$</p>
+    <div class="table-container"><table><thead><tr><th>Rank</th><th>Player</th><th>Gross Cash</th><th>Portfolio Value</th><th>Debt Penalty</th><th>Final Net Worth</th></tr></thead><tbody><tr><td>🥇 1st</td><td><strong>Alex</strong></td><td>$8,200</td><td>$12,500</td><td>-$3,500 (1 Loan)</td><td><strong>$17,200</strong></td></tr><tr><td>🥈 2nd</td><td><strong>Jordan</strong></td><td>$4,500</td><td>$9,000</td><td>$0</td><td><strong>$13,500</strong></td></tr><tr><td>🥉 3rd</td><td><strong>Sam</strong></td><td>$1,200</td><td>$2,100</td><td>-$7,000 (2 Loans)</td><td><strong>-$3,700</strong></td></tr></tbody></table></div>
+    <hr class="divider"/>
+    <h2 class="heading-h2">🛠️ 8. Server &amp; Socket Event Architecture</h2>
+    <h3 class="heading-h3">New Socket Events</h3>
+    <div class="table-container"><table><thead><tr><th>Event Name</th><th>Direction</th><th>Payload</th><th>Description</th></tr></thead><tbody><tr><td><code class="inline-code">screw_player</code></td><td>Client -&gt; Server</td><td><code class="inline-code">{ targetPlayerId }</code></td><td>Triggers a forced bid attack on target player.</td></tr><tr><td><code class="inline-code">screw_activated</code></td><td>Server -&gt; Room</td><td><code class="inline-code">{ attackerName, targetName, newBid }</code></td><td>Broadcasts attack notification to host and players.</td></tr><tr><td><code class="inline-code">take_bank_loan</code></td><td>Client -&gt; Server</td><td><code class="inline-code">null</code></td><td>Grants $2,500 cash with $3,500 end-game debt.</td></tr><tr><td><code class="inline-code">loan_taken_success</code></td><td>Server -&gt; Client</td><td><code class="inline-code">{ cash, loansTaken }</code></td><td>Confirms loan to controller.</td></tr><tr><td><code class="inline-code">send_reaction</code></td><td>Client -&gt; Server</td><td><code class="inline-code">{ emoji }</code></td><td>Sends live reaction emoji.</td></tr><tr><td><code class="inline-code">audience_reaction</code></td><td>Server -&gt; Host</td><td><code class="inline-code">{ emoji, playerName }</code></td><td>Displays floating reaction on Host screen.</td></tr></tbody></table></div>
+    <hr class="divider"/>
+    <p class="paragraph"><em>This guide serves as the official feature roadmap for Nash Auction (Bidiots Edition).</em></p>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

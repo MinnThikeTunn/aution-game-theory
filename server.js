@@ -326,6 +326,62 @@ io.on('connection', (socket) => {
     });
   });
 
+/**
+ * Generates 1 private asymmetric secret intel tip for a player.
+ * @param {Object} artwork - Target artwork object.
+ * @returns {string} The secret intel tip string.
+ */
+function generateSecretIntel(artwork) {
+  const trueVal = artwork.trueValue;
+  const rand = Math.random();
+  if (trueVal < 300) {
+    return `⚠️ COUNTERFEIT WARNING! "${artwork.prompt}" has low underlying value (< $300).`;
+  } else if (trueVal > 8500) {
+    return `🌟 MASTERPIECE ALERT! "${artwork.prompt}" true value is over $8,500!`;
+  } else if (rand > 0.5) {
+    const minVal = Math.floor(trueVal * 0.85);
+    const maxVal = Math.floor(trueVal * 1.15);
+    return `📊 APPRAISAL TIP: Market value for "${artwork.prompt}" is estimated $${minVal} – $${maxVal}.`;
+  } else {
+    return `🎨 ARTIST INTEL: "${artwork.prompt}" was drawn by ${artwork.artistName}. Artist earns 20% royalty cut on sale!`;
+  }
+}
+
+  // Host starts the secret intel phase before bidding
+  socket.on('start_intel', () => {
+    const roomCode = socket.roomCode;
+
+    if (!roomCode || !rooms[roomCode] || rooms[roomCode].hostSocketId !== socket.id) {
+      socket.emit('error', { message: 'Not authorized' });
+      return;
+    }
+
+    if (rooms[roomCode].artworks.length === 0) {
+      socket.emit('error', { message: 'No artworks to auction' });
+      return;
+    }
+
+    rooms[roomCode].gameState = 'SECRET_INTEL';
+
+    // Distribute 1 secret tip to each player
+    const playerIds = Object.keys(rooms[roomCode].players);
+    const artworks = rooms[roomCode].artworks;
+    playerIds.forEach((playerId, index) => {
+      const targetArt = artworks[index % artworks.length];
+      const tip = generateSecretIntel(targetArt);
+      rooms[roomCode].players[playerId].secretIntel = tip;
+
+      io.to(playerId).emit('receive_secret_intel', { intel: tip });
+    });
+
+    console.log(`Secret intel phase started in room ${roomCode}`);
+
+    io.to(roomCode).emit('phase_change', {
+      phase: 'SECRET_INTEL',
+      message: 'Check your mobile screen for secret market intel!'
+    });
+  });
+
   // Host starts the auction phase
   socket.on('start_auction', () => {
     const roomCode = socket.roomCode;
@@ -404,6 +460,68 @@ io.on('connection', (socket) => {
       currentBid: auctionState.currentBid,
       highestBidder: auctionState.highestBidderName,
       timeLeft: auctionState.timer
+    });
+  });
+
+  // Screw Attack logic
+  socket.on('screw_player', ({ targetPlayerId }) => {
+    const roomCode = socket.roomCode;
+    if (!roomCode || !rooms[roomCode]) return;
+    const room = rooms[roomCode];
+    if (room.gameState !== 'BIDDING') return;
+
+    const attacker = room.players[socket.id];
+    const target = room.players[targetPlayerId];
+    if (!attacker || !target) return;
+
+    // Check if attacker has screw token for this round
+    attacker.screwTokens = attacker.screwTokens !== undefined ? attacker.screwTokens : 1;
+    if (attacker.screwTokens <= 0) {
+      socket.emit('error', { message: 'No Screw Tokens left for this round!' });
+      return;
+    }
+
+    attacker.screwTokens -= 1;
+
+    // Calculate forced bid
+    const forcedBid = Math.min(room.auctionState.currentBid + 200, target.cash);
+    room.auctionState.currentBid = forcedBid;
+    room.auctionState.highestBidderId = target.socketId;
+    room.auctionState.highestBidderName = target.name;
+    room.auctionState.timer = 10;
+
+    io.to(roomCode).emit('screw_activated', {
+      attackerName: attacker.name,
+      targetName: target.name,
+      newBid: forcedBid
+    });
+
+    io.to(roomCode).emit('auction_update', {
+      currentBid: room.auctionState.currentBid,
+      highestBidder: room.auctionState.highestBidderName,
+      timeLeft: room.auctionState.timer
+    });
+  });
+
+  // Emergency Bank Loan logic
+  socket.on('take_bank_loan', () => {
+    const roomCode = socket.roomCode;
+    if (!roomCode || !rooms[roomCode]) return;
+    const player = rooms[roomCode].players[socket.id];
+    if (!player) return;
+
+    player.loansTaken = player.loansTaken || 0;
+    if (player.loansTaken >= 2) {
+      socket.emit('error', { message: 'Maximum 2 loans allowed per game!' });
+      return;
+    }
+
+    player.loansTaken += 1;
+    player.cash += 2500;
+
+    socket.emit('loan_taken_success', {
+      cash: player.cash,
+      loansTaken: player.loansTaken
     });
   });
 
@@ -572,11 +690,17 @@ function endAuctionRound(roomCode) {
   console.log(`Auction round ended in room ${roomCode}`);
 
   if (winnerId && room.players[winnerId]) {
-    // Deduct cash from winner and add true value (instant flip)
-    room.players[winnerId].cash = room.players[winnerId].cash - finalPrice + currentArt.trueValue;
-
-    // Add artwork to winner's inventory
+    // Deduct winning bid from buyer
+    room.players[winnerId].cash -= finalPrice;
     room.players[winnerId].inventory.push(currentArt);
+
+    // 20% Artist Royalty payout
+    const artistId = currentArt.artistSocketId;
+    if (artistId && room.players[artistId]) {
+      const commission = Math.floor(finalPrice * 0.20);
+      room.players[artistId].commissions = (room.players[artistId].commissions || 0) + commission;
+      room.players[artistId].cash += commission;
+    }
 
     // Update artwork
     currentArt.soldTo = winnerId;
@@ -607,7 +731,10 @@ function endAuctionRound(roomCode) {
   });
 
   // Send to host as well
-  io.to(room.hostSocketId).emit('round_result');
+  io.to(room.hostSocketId).emit('round_result', {
+    soldTo: winnerId ? room.players[winnerId].name : 'No bids',
+    soldPrice: finalPrice
+  });
 
   // Move to next artwork after a delay
   setTimeout(() => {
@@ -618,7 +745,7 @@ function endAuctionRound(roomCode) {
     } else {
       endAuction(roomCode);
     }
-  }, 7000); // 7 second delay to show results (increased slightly so players can read)
+  }, 7000); // 7 second delay to show results
 }
 
 /**
@@ -633,10 +760,12 @@ function endAuction(roomCode) {
 
   console.log(`Game ended in room ${roomCode}`);
 
-  // Calculate final scores
+  // Calculate final scores: Cash + Portfolio True Value + Commissions - (3,500 * Loans Taken)
   const results = Object.values(room.players).map(player => {
     const portfolioValue = player.inventory.reduce((sum, art) => sum + art.trueValue, 0);
-    const netWorth = player.cash; // Cash already includes the profit from artworks
+    const commissions = player.commissions || 0;
+    const debtPenalty = (player.loansTaken || 0) * 3500;
+    const netWorth = player.cash + portfolioValue - debtPenalty;
 
     return {
       id: player.socketId,
@@ -644,6 +773,8 @@ function endAuction(roomCode) {
       name: player.name,
       cash: player.cash,
       portfolioValue: portfolioValue,
+      commissions: commissions,
+      debtPenalty: debtPenalty,
       netWorth: netWorth,
       artworksWon: player.inventory.length
     };
@@ -654,6 +785,7 @@ function endAuction(roomCode) {
 
   io.to(roomCode).emit('game_over', {
     scores: results,
+    results: results,
     artworks: room.artworks
   });
 }

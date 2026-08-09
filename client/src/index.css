@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-text: var(--text-color);
+  --color-gold: var(--auction-gold);
+  --color-gold-light: var(--auction-gold-light);
+  --color-charcoal: var(--auction-charcoal);
+  --color-card: var(--card-bg);
+  --font-primary: 'Inter', sans-serif;
+  --font-accent: 'Bodoni Moda', serif;
+}
+
+:root {
+  --bg-color: #fdfbf7; /* Auction Ivory */
+  --text-color: #1a1a1a; /* Auction Black */
+  --auction-gold: #d4af37;
+  --auction-gold-light: #e8c968;
+  --auction-charcoal: #2d2d2d;
+  --card-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.01) 2px,
+      rgba(0, 0, 0, 0.01) 4px
+    );
+  min-height: 100vh;
+}
+
+/* Glassmorphism / Classic Card Utilities */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  color: #1a1a1a;
+}
+
+/* Hide scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.6);
+}

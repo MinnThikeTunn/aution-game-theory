@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINANCE VIEWPOINT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">Financial &amp; Monetization Specialist Viewpoint (<code class="inline-code">finance_specialist</code>)</h1>
+    <p class="paragraph"><strong>Timestamp:</strong> 2026-08-08</p>
+    <p class="paragraph"><strong>Evaluator:</strong> <code class="inline-code">finance_specialist</code> (Subagent Orchestration System)</p>
+    <p class="paragraph"><strong>Project Context:</strong> Jackbox-style multiplayer art auction game (<code class="inline-code">bodbjanar</code> / <code class="inline-code">aution-game-theory</code>)</p>
+    <hr class="divider"/>
+    <h2 class="heading-h2">1. Monetization Models &amp; Revenue Hooks</h2>
+    <ol class="list">
+    <li><strong>Tiered Room Host Subscriptions</strong>: Premium room hosts gain access to custom game modes (e.g. Vickrey 2nd-price sealed bid, Dutch descending price auctions) and extended player lobbies.</li>
+    <li><strong>Virtual Economy &amp; Currency (&quot;Art Tokens&quot;)</strong>: Introduce soft currency earned through winning auctions or art creation votes, redeemable for custom canvas brushes, color palettes, and gallery frames.</li>
+    <li><strong>Gallery Marketplace &amp; NFT/Print Export</strong>: Allow players to export high-rated art creations as digital collectibles or physical print merchandise with a platform commission fee (5-10%).</li>
+    </ol>
+    <h2 class="heading-h2">2. Unit Economics &amp; Cost Efficiency</h2>
+    <ul class="list">
+    <li><strong>Socket Bandwidth Minimization</strong>: Compress canvas strokes and delta JSON payloads to reduce WebSocket egress costs on cloud servers (AWS/Vercel/Render).</li>
+    <li><strong>Serverless/Container Scaling</strong>: Optimize room garbage collection when all players leave to avoid idle server memory consumption.</li>
+    </ul>
+    <h2 class="heading-h2">3. Financial Risk &amp; Exploits</h2>
+    <ul class="list">
+    <li><strong>Shill Bidding &amp; Collusion</strong>: Players collusion in private rooms to inflate prices without real risk. Require bid escrow balance checks.</li>
+    <li><strong>Bot Bidding Arbitrage</strong>: Implement rate limits on <code class="inline-code">bid:place</code> events to prevent automated rapid bidding scripts.</li>
+    </ul>
+    <hr class="divider"/>
+    <h2 class="heading-h2">4. Priority Action Items (Financial Angle)</h2>
+    <ul class="list">
+    <li>[ ] Implement bid validation rules to prevent negative bid amounts or integer overflow.</li>
+    <li>[ ] Add room telemetry to monitor active player session duration and token expenditure.</li>
+    <li>[ ] Design house commission fee logic (e.g., 5% transaction tax per completed auction).</li>
+    </ul>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RULES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: #111827;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #F59E0B;
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 20px;
+      padding: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 900; color: #FFFFFF; margin-top: 1.8em; margin-bottom: 0.6em; letter-spacing: -0.02em; }
+    .heading-h1 { font-size: 2.5rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; }
+    .heading-h2 { font-size: 1.8rem; }
+    .heading-h3 { font-size: 1.35rem; }
+    .heading-h4 { font-size: 1.1rem; }
+    p.paragraph { margin-bottom: 1.2rem; color: var(--text-main); font-size: 1rem; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+    .link:hover { color: #FBBF24; border-bottom-style: solid; }
+    .inline-code { background: var(--code-bg); color: #FDE68A; padding: 3px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    pre { background: #0F172A; padding: 20px; border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #E2E8F0; }
+    blockquote.blockquote { margin: 24px 0; padding: 16px 24px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); border-radius: 12px; color: #FDE68A; }
+    ul.list, ol.list { margin-bottom: 1.5rem; padding-left: 28px; }
+    li { margin-bottom: 0.5rem; }
+    .divider { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+    .table-container { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.05); color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading-h1">Nash Auction - Project Rules &amp; Architecture</h1>
+    <p class="paragraph">This document contains critical system details, architecture constraints, and rules to follow when modifying this project.</p>
+    <h2 class="heading-h2">1. Technology Stack</h2>
+    <ul class="list">
+    <li><strong>Frontend</strong>: React.js, Vite, TailwindCSS v4 (using <code class="inline-code">@tailwindcss/vite</code> plugin), Framer Motion. Runs on port <code class="inline-code">5173</code>.</li>
+    <li><strong>Backend</strong>: Node.js, Express, Socket.io. Runs on port <code class="inline-code">3000</code>.</li>
+    <li><strong>Communication</strong>: Real-time WebSockets via <code class="inline-code">socket.io</code>.</li>
+    </ul>
+    <h2 class="heading-h2">2. Running the Application</h2>
+    <ul class="list">
+    <li><strong>NEVER</strong> run the frontend and backend servers separately.</li>
+    <li><strong>ALWAYS</strong> use the single command <code class="inline-code">npm run dev</code> from the root directory (<code class="inline-code">/Nash_Auction_Game</code>).</li>
+    <li>The root <code class="inline-code">package.json</code> uses the <code class="inline-code">concurrently</code> package to spin up both <code class="inline-code">nodemon server.js</code> and <code class="inline-code">vite</code> simultaneously.</li>
+    </ul>
+    <h2 class="heading-h2">3. UI/UX Aesthetics (Strict Guidelines)</h2>
+    <ul class="list">
+    <li><strong>Theme</strong>: &quot;High-End Art Auction&quot; / Premium Digital Canvas.</li>
+    <li><strong>Color Palette</strong>: Dark Mode (Deep Obsidian <code class="inline-code">#0F172A</code>), Gold/Amber accents (<code class="inline-code">#F59E0B</code>), and soft Indigo glowing effects.</li>
+    <li><strong>Components</strong>: Do not use flat white backgrounds. Rely on glassmorphism classes (<code class="inline-code">.glass-card</code> defined in <code class="inline-code">index.css</code>) which provide heavy backdrop blur, translucent backgrounds, and subtle borders.</li>
+    <li><strong>Animations</strong>: Use <code class="inline-code">framer-motion</code> extensively for transitions, hover effects, and layout changes. The UI should feel dynamic and responsive.</li>
+    </ul>
+    <h2 class="heading-h2">4. Game Logic &amp; State Machine</h2>
+    <ul class="list">
+    <li><strong>Host vs Players</strong>: The Host is a passive dashboard that orchestrates the game (<code class="inline-code">HostScreen.jsx</code>). Players join via mobile/desktop (<code class="inline-code">App.jsx</code> -&gt; various screens).</li>
+    <li><strong>Phases</strong>: <code class="inline-code">LOBBY</code> -&gt; <code class="inline-code">DRAWING</code> -&gt; <code class="inline-code">BIDDING</code> -&gt; <code class="inline-code">RESULT</code> -&gt; <code class="inline-code">GAMEOVER</code>.</li>
+    <li><strong>Drawing Phase</strong>: Players draw on an SVG canvas. The drawing must be exported with precise width/height attributes or the image will not scale properly.</li>
+    <li><strong>Auction Phase</strong>: Anti-sniping timers reset to 10 seconds upon new bids.</li>
+    </ul>
+    <h2 class="heading-h2">5. Socket Payloads &amp; Data Structures (CRITICAL)</h2>
+    <ul class="list">
+    <li>When updating Socket emits, ensure payloads strictly match what the React components expect.</li>
+    <li><strong><code class="inline-code">round_result</code></strong>: Must be emitted individually to each player (not broadcasted blindly) because <code class="inline-code">profit</code> and <code class="inline-code">newNetWorth</code> are unique to each player.</li>
+    <li><strong><code class="inline-code">game_over</code></strong>: The payload must include <code class="inline-code">scores</code> (not <code class="inline-code">results</code>), mapped carefully with <code class="inline-code">id</code>, <code class="inline-code">avatar</code>, <code class="inline-code">name</code>, <code class="inline-code">cash</code>, <code class="inline-code">portfolioValue</code>, <code class="inline-code">netWorth</code>, and <code class="inline-code">artworksWon</code>.</li>
+    </ul>
+    <h2 class="heading-h2">6. General Workflows</h2>
+    <ul class="list">
+    <li><strong>Module Format</strong>: The backend is CommonJS. Test scripts (like <code class="inline-code">test_game.cjs</code>) must use the <code class="inline-code">.cjs</code> extension if they import CommonJS within the Vite (ESM) workspace.</li>
+    <li><strong>Styling</strong>: Tailwind v4 is used; it does not use a <code class="inline-code">tailwind.config.js</code> or <code class="inline-code">postcss.config.js</code>. Theme variables are declared in <code class="inline-code">index.css</code> via <code class="inline-code">@theme</code>.</li>
+    </ul>
+    <footer>Auto-generated HTML document from Markdown</footer>
+  </div>
+</body>
+</html>

@@ -16,32 +16,46 @@ const AuctionScreen = ({ auctionData }) => {
     if (auctionData?.screwTokens !== undefined) {
       setHasScrewed(auctionData.screwTokens <= 0);
     }
-    setCurrentBid(auctionData?.currentBid || 0);
-    setHighestBidder(auctionData?.highestBidder || 'None');
+    if (auctionData?.currentBid !== undefined) {
+      setCurrentBid(auctionData.currentBid);
+    }
+    if (auctionData?.highestBidder !== undefined) {
+      setHighestBidder(auctionData.highestBidder);
+    }
     if (auctionData?.timeLeft !== undefined) {
       setTimeLeft(auctionData.timeLeft);
     }
-  }, [auctionData?.artwork?.id, auctionData?.roundNumber, auctionData?.screwTokens]);
+  }, [auctionData?.artwork?.id, auctionData?.roundNumber, auctionData?.screwTokens, auctionData?.currentBid, auctionData?.highestBidder]);
 
   useEffect(() => {
-    socket.on('auction_update', (data) => {
+    if (!socket) return;
+
+    const handleAuctionUpdate = (data) => {
       setCurrentBid(data.currentBid);
       setHighestBidder(data.highestBidder || 'None');
-      setTimeLeft(data.timeLeft);
-    });
+      if (data.timeLeft !== undefined) {
+        setTimeLeft(data.timeLeft);
+      }
+    };
 
-    socket.on('timer_update', (data) => {
-      setTimeLeft(data.timeLeft);
-    });
+    const handleTimerUpdate = (data) => {
+      if (data.timeLeft !== undefined) {
+        setTimeLeft(data.timeLeft);
+      }
+    };
 
-    socket.on('screw_used_success', () => {
+    const handleScrewSuccess = () => {
       setHasScrewed(true);
-    });
+    };
+
+    socket.on('auction_update', handleAuctionUpdate);
+    socket.on('timer_update', handleTimerUpdate);
+    socket.on('screw_used_success', handleScrewSuccess);
 
     return () => {
-      socket.off('auction_update');
-      socket.off('timer_update');
-      socket.off('screw_used_success');
+      socket.off('auction_update', handleAuctionUpdate);
+      socket.off('timer_update', handleTimerUpdate);
+      socket.off('screw_used_success', handleScrewSuccess);
     };
   }, [socket]);
 

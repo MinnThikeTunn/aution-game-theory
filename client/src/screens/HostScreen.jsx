@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useSocket } from '../SocketContext';
 import { resolveJoinUrl, getQrCodeApiUrl } from '../utils/qrUrlResolver';
+import FinalResultsScreen from './FinalResultsScreen';
 
 const HostScreen = () => {
   const socket = useSocket();
   const [roomCode, setRoomCode] = useState('');
   const [players, setPlayers] = useState([]);
   const [gameState, setGameState] = useState('LOBBY'); // LOBBY, DRAWING, BIDDING, RESULT, GAMEOVER
+  const [finalScores, setFinalScores] = useState([]);
   const [artworksSubmitted, setArtworksSubmitted] = useState(0);
   const [totalExpected, setTotalExpected] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -80,7 +82,10 @@ const HostScreen = () => {
       setGameState('RESULT');
     });
 
-    socket.on('game_over', () => {
+    socket.on('game_over', (data) => {
+      if (data && (data.scores || data.results)) {
+        setFinalScores(data.scores || data.results);
+      }
       setGameState('GAMEOVER');
     });
 
@@ -230,9 +235,8 @@ const HostScreen = () => {
             )}
 
             {gameState === 'GAMEOVER' && (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="z-10">
-                <h2 className="text-6xl font-primary font-black text-amber-700 mb-6">Gavel Down</h2>
-                <p className="text-slate-900 text-2xl font-black tracking-wider">The auction has concluded. Behold the final standings.</p>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="z-10 w-full flex justify-center">
+                <FinalResultsScreen scores={finalScores} />
               </motion.div>
             )}
 

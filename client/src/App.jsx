@@ -55,6 +55,15 @@ function App() {
       setGameState('bidding');
     });
 
+    socket.on('auction_update', (data) => {
+      setAuctionData(prev => prev ? {
+        ...prev,
+        currentBid: data.currentBid,
+        highestBidder: data.highestBidder || 'None',
+        timeLeft: data.timeLeft !== undefined ? data.timeLeft : prev.timeLeft
+      } : null);
+    });
+
     socket.on('round_result', (data) => {
       setRoundResult(data);
       setGameState('result');
@@ -77,6 +86,7 @@ function App() {
       socket.off('error');
       socket.off('receive_prompts');
       socket.off('start_auction_round');
+      socket.off('auction_update');
       socket.off('round_result');
       socket.off('game_over');
       socket.off('room_closed');
